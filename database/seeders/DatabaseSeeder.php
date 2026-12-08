@@ -82,28 +82,39 @@ class DatabaseSeeder extends Seeder
         HeroSlide::create([
             'eyebrow' => 'Sound • Lighting • Talent • Production', 'title_bold' => 'Professional Event', 'title_light' => 'Solutions',
             'subtitle' => 'High-grade hardware rentals and premier performance talent to curate unforgettable stadium, gala, and corporate experiences.',
-            'image' => $this->img('1501612780327-45045538702b', 1600), 'button_text' => 'Browse Products', 'button_url' => '/products',
+            'image' => $this->img('1540039155733-5bb30b53aa14', 1600), 'button_text' => 'Browse Products', 'button_url' => '/products',
             'secondary_text' => 'Showreel 2026', 'secondary_url' => 'https://www.youtube.com', 'sort_order' => 1,
         ]);
         HeroSlide::create([
             'eyebrow' => 'Turnkey Packages', 'title_bold' => 'One Booking.', 'title_light' => 'Full Production.',
             'subtitle' => 'Sound, lighting, rigging, engineers and talent bundled into one fixed price — delivered & rigged on schedule.',
-            'image' => $this->img('1522158637959-30385a09e0da', 1600), 'button_text' => 'Explore Packages', 'button_url' => '/packages', 'sort_order' => 2,
+            'image' => $this->img('1565035010268-a3816f98589a', 1600), 'button_text' => 'Explore Packages', 'button_url' => '/packages', 'sort_order' => 2,
+        ]);
+        HeroSlide::create([
+            'eyebrow' => 'Concert & Festival', 'title_bold' => 'Stadium-Scale', 'title_light' => 'Live Experiences.',
+            'subtitle' => 'Line array, moving heads, videotron and crew for concerts and festivals of thousands — rigged, tested and run by our engineers.',
+            'image' => $this->img('1459749411175-04bf5292ceea', 1600), 'button_text' => 'Concert Packages', 'button_url' => '/packages?type=concert-festival', 'sort_order' => 3,
         ]);
 
         // ---------- Kategori & produk ----------
         $catalog = [
             ['Sound System', 'speaker', 'Professional audio hardware engineered for precision, punch, and coverage.', [
-                ['Line Array 10"', 'd&b / L\'Acoustics / RCF Tour Rig', 1500000, 'hari', '1563841930606-67e2bce48b78', 8],
-                ['Subwoofer 18"', 'RCF 8006-AS Dual 18', 1000000, 'hari', '1545454675-3531b543be5d', 10],
-                ['Top Speaker 15"', 'JBL SRX / RCF ART 715', 500000, 'hari', '1524368535928-5b5e00ddc76b', 16],
-                ['Digital Mixer', 'Yamaha TF1 16-Channel', 800000, 'hari', '1598488035139-bdbb2231ce04', 4],
+                ['Line Array 10"', 'd&b / L\'Acoustics / RCF Tour Rig', 1500000, 'hari', '1563680401337-b77b5e0be9f7', 8],
+                ['Subwoofer 18"', 'RCF 8006-AS Dual 18', 1000000, 'hari', '1597183739841-5ca26ab0a604', 10],
+                ['Top Speaker 15"', 'JBL SRX / RCF ART 715', 500000, 'hari', '1561314105-e6ac04c2984a', 16],
+                ['Digital Mixer', 'Yamaha TF1 16-Channel', 800000, 'hari', '1783461241044-8e8bb7e66808', 4],
             ]],
             ['Lighting', 'lightbulb', 'Create stunning concert dynamics and refined architectural ambiances.', [
-                ['Moving Head Beam', '230W 7R Stage Fixture', 750000, 'hari', '1429514513361-8fa32282fd5f', 24],
-                ['LED PAR', '54x3W RGBW Wash', 150000, 'hari', '1504704911898-68304a7d2807', 40],
-                ['Follow Spot', 'LED 350W Daylight', 900000, 'hari', '1478147427282-58a87a120781', 4],
-                ['Smoke Machine', '1500W DMX Haze Unit', 250000, 'hari', '1493225457124-a3eb161ffa5f', 6],
+                ['Moving Head Beam', '230W 7R Stage Fixture', 750000, 'hari', '1794698506585-f507929736ac', 24],
+                ['LED PAR', '54x3W RGBW Wash', 150000, 'hari', '1786237958225-5d71b3d19c4d', 40],
+                ['Follow Spot', 'LED 350W Daylight', 900000, 'hari', '1681149341674-45fd772fd463', 4],
+                ['Smoke Machine', '1500W DMX Haze Unit', 250000, 'hari', '1786173071075-c56bf31c17de', 6],
+            ]],
+            ['Videotron & Multimedia', 'monitor', 'LED videotron, projectors and screens for backdrops, live feeds and presentations.', [
+                ['Videotron Indoor P3.9', 'LED Panel 4 x 3 m + Video Processor', 3500000, 'hari', '1785807047494-0832619a3018', 2],
+                ['Videotron Outdoor P4.8', 'LED Panel 6 x 4 m Outdoor High-Brightness', 6000000, 'hari', '1703890641448-8b56191d7bdc', 1],
+                ['Proyektor + Layar 150"', '5.000 Lumens + Tripod/Fastfold Screen', 1000000, 'hari', '1560439514-0fc9d2cd5e1b', 4],
+                ['Proyektor 5.000 Lumens', 'Full HD Laser Projector', 650000, 'hari', '1535016120720-40c646be5580', 6],
             ]],
             ['MC / Host', 'mic', 'Captivating presenters to command attention and orchestrate proceedings.', [
                 ['MC Formal', 'Corporate / Seminar / Gala', 1500000, 'sesi', '1544531586-fde5298cdd40', 3],
@@ -134,7 +145,18 @@ class DatabaseSeeder extends Seeder
                 ]);
             }
         }
-        Category::create(['name' => 'Stage & Rigging', 'slug' => 'stage-rigging', 'icon' => 'construction', 'description' => 'Truss, staging decks and certified rigging hardware.', 'card_style' => 'photo', 'sort_order' => 6]);
+        $stage = Category::create(['name' => 'Stage & Rigging', 'slug' => 'stage-rigging', 'icon' => 'construction', 'description' => 'Truss, staging decks and certified rigging hardware.', 'card_style' => 'photo', 'sort_order' => count($catalog) + 1]);
+        foreach ([
+            ['Truss Box 30 x 30', 'Aluminium truss per meter, certified', 75000, 'meter', '1787630551683-312e094a390d', 60],
+            ['Ground Support Tower', 'Truss tower + chain hoist 1 ton', 1500000, 'set', '1781459359076-a1e563cbc7b2', 4],
+            ['Rigging Lighting Set', 'Truss, clamps & safety for lighting rig', 2500000, 'hari', '1670028514318-0ac718c0590d', 2],
+        ] as $pi => [$pn, $sub, $price, $unit, $img, $stock]) {
+            $stage->products()->create([
+                'name' => $pn, 'slug' => Str::slug($pn), 'subtitle' => $sub, 'price' => $price, 'unit' => $unit,
+                'image' => $this->img($img, 600), 'stock' => $stock, 'sort_order' => $pi + 1,
+                'description' => "$pn — $sub. Termasuk pengecekan teknis sebelum dispatch.",
+            ]);
+        }
 
         // ---------- Kategori paket ----------
         $pcats = [];

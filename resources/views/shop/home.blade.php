@@ -102,7 +102,7 @@
             <h2 class="text-[15px] font-extrabold tracking-[.1em] uppercase">Sewa per kategori</h2>
             <a href="{{ route('products') }}" class="text-[13px] font-semibold flex items-center gap-1 hover:text-brand">Semua produk <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></a>
         </div>
-        <div class="grid grid-cols-3 lg:grid-cols-{{ min($categories->count(), 6) }} gap-3 sm:gap-4">
+        <div class="grid grid-cols-3 lg:grid-cols-{{ min($categories->count(), 7) }} gap-3 sm:gap-4">
             @foreach ($categories as $n => $c)
                 @php $cover = $c->products->first(); $isPhoto = $c->card_style === 'photo'; @endphp
                 <a href="{{ route('products', ['category' => $c->slug]) }}" class="reveal group text-center" style="--d:{{ $n * 60 }}ms">
