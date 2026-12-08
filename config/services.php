@@ -36,7 +36,7 @@ return [
     ],
 
     // Integrasi Google Calendar memakai Service Account (server-to-server, tanpa login Google per admin).
-    // Kalender GIE dibagikan ke email service account dengan izin "Make changes to events".
+    // Kalender CJ dibagikan ke email service account dengan izin "Make changes to events".
     'google_calendar' => [
         'credentials' => env('GOOGLE_CALENDAR_CREDENTIALS', storage_path('app/private/google-calendar.json')),
         'calendar_id' => env('GOOGLE_CALENDAR_ID'),

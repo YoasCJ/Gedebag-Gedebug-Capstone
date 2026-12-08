@@ -1,4 +1,4 @@
-# GIE Entertainment — Laravel 12
+# CJ Entertainment — Laravel 12
 
 Website sewa sound system, lighting, talent & paket event (sesuai mockup).
 Semua konten (produk, paket, banner, booking, pembayaran, kontak, rekening, dll.) disimpan di **database**
@@ -29,13 +29,13 @@ Buka http://127.0.0.1:8000
 
 ### Pakai MySQL (XAMPP) alih-alih SQLite
 
-1. Nyalakan MySQL di XAMPP, buat database `gie`.
+1. Nyalakan MySQL di XAMPP, buat database `cj_entertainment`.
 2. Ubah `.env`:
    ```
    DB_CONNECTION=mysql
    DB_HOST=127.0.0.1
    DB_PORT=3306
-   DB_DATABASE=gie
+   DB_DATABASE=cj_entertainment
    DB_USERNAME=root
    DB_PASSWORD=
    ```

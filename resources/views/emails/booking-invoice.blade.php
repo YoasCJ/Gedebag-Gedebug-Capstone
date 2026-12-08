@@ -7,4 +7,4 @@
     <li>Sisa tagihan {{ rupiah($booking->remaining) }}</li>
 </ul>
 <p><a href="{{ $invoiceUrl }}">Buka invoice</a></p>
-<p>Terima kasih,<br>GIE Entertainment</p>
+<p>Terima kasih,<br>CJ Entertainment</p>

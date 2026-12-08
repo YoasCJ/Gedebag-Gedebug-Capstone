@@ -31,7 +31,7 @@ class BookingInvoice
                 }
                 $invoiceUrl = URL::signedRoute('bookings.emailed-invoice', ['booking' => $booking->code, 'token' => $booking->access_token]);
                 Mail::send('emails.booking-invoice', compact('booking', 'invoiceUrl'), function ($message) use ($booking) {
-                    $message->to($booking->customer_email)->subject('Invoice '.$booking->invoice_no.' · GIE Entertainment');
+                    $message->to($booking->customer_email)->subject('Invoice '.$booking->invoice_no.' · CJ Entertainment');
                 });
                 $booking->updateQuietly(['invoice_emailed_at' => now()]);
             });

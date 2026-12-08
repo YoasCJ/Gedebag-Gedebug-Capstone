@@ -14,7 +14,7 @@ use Illuminate\Support\Facades\Log;
 use Throwable;
 
 /**
- * Kalender booking: menggabungkan booking dari database dengan event di Google Calendar GIE
+ * Kalender booking: menggabungkan booking dari database dengan event di Google Calendar CJ Entertainment
  * (mis. meeting, survei lokasi, atau event yang dicatat tim langsung di Google).
  */
 class CalendarController extends Controller
