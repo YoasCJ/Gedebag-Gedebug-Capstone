@@ -4,15 +4,15 @@
 
 @section('content')
 @php($u = auth()->user())
-<div class="max-w-[1180px] mx-auto px-4 sm:px-6 pt-10">
+<div class="max-w-[1240px] mx-auto px-4 sm:px-6 pt-10">
     <div class="flex flex-col md:flex-row md:items-end gap-6">
         <div>
             @if ($u?->company)<span class="inline-block bg-soft rounded px-2 py-0.5 eyebrow">Corporate Account / {{ $u->company }}</span>@endif
-            <h1 class="text-3xl font-semibold tracking-tight mt-2">My Bookings</h1>
+            <h1 class="text-3xl sm:text-[40px] font-extrabold tracking-[-.03em] leading-tight mt-2">My Bookings</h1>
             <p class="text-[13px] text-muted mt-1">Track active hardware dispatches, crew schedules, and download invoices for your upcoming events.</p>
             @guest
                 <p class="text-[12px] text-muted mt-2 flex items-center gap-1.5"><i data-lucide="info" class="w-3.5 h-3.5"></i>
-                    Menampilkan pesanan yang dibuat dari browser ini. <a href="{{ route('login') }}" class="font-semibold text-ink underline">Login</a> agar pesanan tersimpan di akun & bisa dibuka dari perangkat lain.</p>
+                    Menampilkan pesanan yang dibuat dari browser ini. <a href="{{ route('login') }}" class="font-semibold text-brand hover:underline">Login</a> agar pesanan tersimpan di akun & bisa dibuka dari perangkat lain.</p>
             @endguest
         </div>
         <div class="md:ml-auto grid grid-cols-3 gap-8 border border-line rounded-2xl px-6 py-4">
@@ -25,7 +25,7 @@
     <form method="GET" class="flex flex-wrap items-center gap-3 mt-8">
         <div class="flex bg-soft rounded-full p-1 text-[12px] font-semibold">
             @foreach (['upcoming' => 'Upcoming', 'completed' => 'Completed', 'cancelled' => 'Cancelled'] as $k => $label)
-                <a href="{{ route('bookings.index', ['tab' => $k]) }}" class="px-4 py-1.5 rounded-full flex items-center gap-2 {{ $tab === $k ? 'bg-ink text-white' : '' }}">
+                <a href="{{ route('bookings.index', ['tab' => $k]) }}" class="px-4 py-1.5 rounded-full flex items-center gap-2 {{ $tab === $k ? 'grad text-white' : '' }}">
                     {{ $label }} <span class="{{ $tab === $k ? 'bg-white text-ink' : 'text-muted' }} rounded-full px-1.5 text-[10px]">{{ $counts[$k] }}</span>
                 </a>
             @endforeach
@@ -57,7 +57,7 @@
                             <span class="text-[10.5px] text-muted flex items-center gap-1"><i data-lucide="clipboard-check" class="w-3.5 h-3.5"></i> {{ $booking->inspection_label }}</span>
                         @endif
                     </div>
-                    <h2 class="text-xl font-semibold tracking-tight mt-3">{{ $booking->event_name }}</h2>
+                    <h2 class="text-xl font-extrabold tracking-tight mt-3">{{ $booking->event_name }}</h2>
                     <div class="flex flex-wrap gap-x-5 gap-y-1 text-[11.5px] text-muted mt-1">
                         <span class="flex items-center gap-1"><i data-lucide="calendar" class="w-3.5 h-3.5"></i> {{ $booking->date_range }} ({{ $booking->days }} Days)</span>
                         <span class="flex items-center gap-1"><i data-lucide="map-pin" class="w-3.5 h-3.5"></i> {{ $booking->venue_name }}</span>
@@ -77,7 +77,7 @@
 
                 <div class="bg-soft/60 rounded-xl p-4">
                     <div class="flex justify-between eyebrow"><span>Settlement Progress</span><span>{{ $booking->paid_percent }}% {{ $booking->paid_percent >= 100 ? 'Settled' : 'Paid' }}</span></div>
-                    <div class="h-1.5 bg-line rounded-full mt-2 overflow-hidden"><div class="h-full bg-ink rounded-full" style="width: {{ $booking->paid_percent }}%"></div></div>
+                    <div class="h-1.5 bg-line rounded-full mt-2 overflow-hidden"><div class="h-full grad rounded-full" style="width: {{ $booking->paid_percent }}%"></div></div>
                     <div class="text-[12px] space-y-1.5 mt-4">
                         <div class="flex justify-between"><span class="text-muted">Grand Total</span><b>{{ rupiah($booking->total) }}</b></div>
                         <div class="flex justify-between"><span class="text-muted">Paid</span><span>{{ rupiah($booking->amount_paid) }}</span></div>
@@ -92,15 +92,15 @@
                     </div>
                     <div class="mt-4 space-y-2">
                         @if ($booking->payment_status === 'unpaid' && $booking->status === 'pending')
-                            <a href="{{ route('orders.whatsapp', $booking->access_token) }}" target="_blank" rel="noopener" class="w-full h-10 rounded-full bg-emerald-600 text-white text-[12px] font-bold flex items-center justify-center gap-2"><i data-lucide="message-circle" class="w-4 h-4"></i> {{ $booking->negotiation_status === 'approved' ? 'Bayar via WhatsApp' : 'Negosiasi via WhatsApp' }}</a>
-                            <a href="{{ route('bookings.show', $booking) }}" class="w-full h-9 rounded-full bg-white text-[12px] font-semibold flex items-center justify-center gap-1">View Details <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></a>
+                            <a href="{{ route('orders.whatsapp', $booking->access_token) }}" target="_blank" rel="noopener" class="w-full h-10 rounded-xl bg-emerald-600 text-white text-[12px] font-bold flex items-center justify-center gap-2"><i data-lucide="message-circle" class="w-4 h-4"></i> {{ $booking->negotiation_status === 'approved' ? 'Bayar via WhatsApp' : 'Negosiasi via WhatsApp' }}</a>
+                            <a href="{{ route('bookings.show', $booking) }}" class="w-full h-9 rounded-xl bg-white text-[12px] font-semibold flex items-center justify-center gap-1">View Details <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></a>
                         @else
-                            <a href="{{ route('bookings.show', $booking) }}" class="w-full h-10 rounded-full bg-ink text-white text-[12px] font-bold flex items-center justify-center gap-2">View Booking Details <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
+                            <a href="{{ route('bookings.show', $booking) }}" class="w-full h-10 rounded-xl bg-ink hover:bg-brand text-white transition text-[12px] font-bold flex items-center justify-center gap-2">View Booking Details <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
                             <div class="grid grid-cols-2 gap-2">
                                 @if ($booking->invoice_available)
-                                <a href="{{ route('bookings.invoice', $booking) }}" class="h-9 rounded-full bg-white text-[11.5px] font-semibold flex items-center justify-center gap-1"><i data-lucide="file-text" class="w-3.5 h-3.5"></i> Invoice</a>
+                                <a href="{{ route('bookings.invoice', $booking) }}" class="h-9 rounded-xl bg-white text-[11.5px] font-semibold flex items-center justify-center gap-1"><i data-lucide="file-text" class="w-3.5 h-3.5"></i> Invoice</a>
                                 @endif
-                                <a href="https://wa.me/{{ setting('whatsapp', '6281234567890') }}?text={{ urlencode('Halo Lead Engineer, terkait booking #'.$booking->code) }}" target="_blank" class="h-9 rounded-full bg-white text-[11.5px] font-semibold flex items-center justify-center gap-1"><i data-lucide="headset" class="w-3.5 h-3.5"></i> Lead Eng.</a>
+                                <a href="https://wa.me/{{ setting('whatsapp', '6281234567890') }}?text={{ urlencode('Halo Lead Engineer, terkait booking #'.$booking->code) }}" target="_blank" class="h-9 rounded-xl bg-white text-[11.5px] font-semibold flex items-center justify-center gap-1"><i data-lucide="headset" class="w-3.5 h-3.5"></i> Lead Eng.</a>
                             </div>
                         @endif
                     </div>
@@ -108,7 +108,7 @@
             </div>
         @empty
             <div class="text-center py-16 border border-dashed border-line rounded-2xl text-muted">
-                Belum ada booking di tab ini. <a href="{{ route('packages') }}" class="font-semibold text-ink underline">Lihat paket</a>
+                Belum ada booking di tab ini. <a href="{{ route('packages') }}" class="font-semibold text-brand hover:underline">Lihat paket</a>
             </div>
         @endforelse
     </div>
@@ -127,21 +127,22 @@
         <div class="relative rounded-xl overflow-hidden bg-soft h-56">
             <iframe class="w-full h-full grayscale" loading="lazy" src="https://maps.google.com/maps?q={{ urlencode(setting('ops_center_address', 'Bandung')) }}&z=13&output=embed"></iframe>
             <div class="absolute left-3 bottom-3 bg-white rounded-lg shadow px-3 py-2 text-[11px] flex items-center gap-2">
-                <span class="w-2 h-2 rounded-full bg-ink"></span>
+                <span class="w-2 h-2 rounded-full grad"></span>
                 <div><b>{{ setting('ops_center_name', 'Operations Center') }}</b><div class="text-muted text-[10px]">{{ setting('ops_center_address') }}</div></div>
             </div>
         </div>
     </div>
 
-    <div class="mt-8 rounded-2xl bg-ink text-white px-6 sm:px-8 py-8 flex flex-col lg:flex-row lg:items-center gap-5">
-        <div>
+    <div class="mt-10 rounded-[28px] bg-ink text-white px-6 sm:px-9 py-9 flex flex-col lg:flex-row lg:items-center gap-5 relative overflow-hidden">
+        <div class="pointer-events-none absolute inset-0 stage-glow opacity-80"></div><div class="pointer-events-none absolute inset-0 stage-beams opacity-40"></div>
+        <div class="relative">
             <span class="inline-flex items-center gap-1.5 bg-white/10 rounded-full px-3 py-1 eyebrow"><i data-lucide="headphones" class="w-3 h-3"></i> Dedicated Dispatch Desk</span>
             <h3 class="text-xl font-bold mt-3">Need to reschedule or update stage technical rider?</h3>
             <p class="text-white/70 text-[12.5px] mt-1 max-w-xl">Our operations team is available 24/7 to adjust audio configurations, engineer rosters, or venue access permits.</p>
         </div>
-        <div class="lg:ml-auto flex flex-wrap gap-3">
-            <a href="tel:{{ preg_replace('/[^\d+]/', '', setting('support_phone', '')) }}" class="h-11 px-6 rounded-full bg-white text-ink text-[12px] font-bold flex items-center gap-2"><i data-lucide="phone" class="w-4 h-4"></i> {{ setting('support_phone') }}</a>
-            <a href="https://wa.me/{{ setting('whatsapp', '6281234567890') }}" target="_blank" class="h-11 px-6 rounded-full bg-white/15 text-[12px] font-bold flex items-center gap-2"><i data-lucide="message-square" class="w-4 h-4"></i> Live Chat Ops</a>
+        <div class="relative lg:ml-auto flex flex-wrap gap-3">
+            <a href="tel:{{ preg_replace('/[^\d+]/', '', setting('support_phone', '')) }}" class="h-11 px-6 rounded-xl bg-white text-ink text-[12px] font-bold flex items-center gap-2"><i data-lucide="phone" class="w-4 h-4"></i> {{ setting('support_phone') }}</a>
+            <a href="https://wa.me/{{ setting('whatsapp', '6281234567890') }}" target="_blank" class="h-11 px-6 rounded-xl bg-white/15 text-[12px] font-bold flex items-center gap-2"><i data-lucide="message-square" class="w-4 h-4"></i> Live Chat Ops</a>
         </div>
     </div>
 </div>

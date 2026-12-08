@@ -2,9 +2,9 @@
 @section('title', 'Cart')
 
 @section('content')
-<div class="max-w-[1180px] mx-auto px-4 sm:px-6 pt-10">
-    <div class="eyebrow flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-ink"></span> Rental Cart</div>
-    <h1 class="text-3xl font-semibold tracking-tight mt-2">Keranjang Sewa</h1>
+<div class="max-w-[1240px] mx-auto px-4 sm:px-6 pt-10">
+    <div class="eyebrow flex items-center gap-2 text-brand"><span class="w-1.5 h-1.5 rounded-full grad"></span> Rental Cart</div>
+    <h1 class="text-3xl sm:text-[40px] font-extrabold tracking-[-.03em] leading-tight mt-2">Keranjang Sewa</h1>
     <p class="text-[13px] text-muted mt-1">Tanggal acara diisi di halaman checkout. Harga sewa harian di sini dihitung untuk 1 hari dan menyesuaikan lama sewa saat checkout.</p>
 
     @if (! $lines)
@@ -12,8 +12,8 @@
             <i data-lucide="shopping-bag" class="w-10 h-10 mx-auto text-muted"></i>
             <p class="text-muted mt-3">Keranjang masih kosong.</p>
             <div class="flex justify-center gap-3 mt-5">
-                <a href="{{ route('products') }}" class="h-10 px-5 rounded-full border border-line text-[12px] font-semibold flex items-center">Browse Products</a>
-                <a href="{{ route('packages') }}" class="h-10 px-5 rounded-full bg-ink text-white text-[12px] font-bold flex items-center">Lihat Paket</a>
+                <a href="{{ route('products') }}" class="h-10 px-5 rounded-xl border border-line text-[12px] font-semibold flex items-center">Browse Products</a>
+                <a href="{{ route('packages') }}" class="h-10 px-5 rounded-xl bg-ink hover:bg-brand text-white transition text-[12px] font-bold flex items-center">Lihat Paket</a>
             </div>
         </div>
     @else
@@ -62,8 +62,8 @@
                     <span class="font-semibold">Estimasi Total</span><span class="text-xl font-bold">{{ rupiah($totals['total']) }}</span>
                 </div>
                 <div class="text-[11px] text-muted mt-1">DP {{ setting('dp_percent', 50) }}%: <b class="text-ink">{{ rupiah(round($totals['total'] * setting('dp_percent', 50) / 100)) }}</b></div>
-                <a href="{{ route('checkout') }}" class="mt-5 w-full h-11 rounded-full bg-ink text-white text-[13px] font-bold flex items-center justify-center gap-2">Lanjut Checkout <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
-                <a href="{{ route('products') }}" class="mt-2 w-full h-10 rounded-full bg-soft text-[12px] font-semibold flex items-center justify-center">Tambah item lain</a>
+                <a href="{{ route('checkout') }}" class="mt-5 w-full h-12 rounded-xl grad grad-hover text-white text-[13px] font-bold flex items-center justify-center gap-2">Lanjut Checkout <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
+                <a href="{{ route('products') }}" class="mt-2 w-full h-10 rounded-xl bg-soft text-[12px] font-semibold flex items-center justify-center">Tambah item lain</a>
             </aside>
         </div>
     @endif

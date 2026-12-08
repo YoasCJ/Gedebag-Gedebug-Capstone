@@ -51,6 +51,9 @@
         .grad-hover:hover { filter: brightness(1.08) saturate(1.1); box-shadow: 0 16px 40px -12px rgba(255,61,139,.7); }
         .text-grad { background: linear-gradient(100deg, #A68FFF 0%, #D07BFF 45%, #FF5FA2 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
         .hl.text-grad::after { background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 20' preserveAspectRatio='none'><defs><linearGradient id='g'><stop offset='0' stop-color='%237C5CFF'/><stop offset='1' stop-color='%23FF3D8B'/></linearGradient></defs><path d='M2 14 C 50 4, 120 4, 198 9' stroke='url(%23g)' stroke-width='5' fill='none' stroke-linecap='round'/></svg>"); }
+        .lift { transition: transform .3s, box-shadow .3s; }
+        .lift:hover { transform: translateY(-4px); box-shadow: 0 24px 40px -24px rgba(16,24,40,.28); }
+        @media (prefers-reduced-motion: reduce) { .lift:hover { transform: none; } }
         .stage-glow { background:
             radial-gradient(45% 55% at 12% 0%, rgba(124,92,255,.45), transparent 70%),
             radial-gradient(35% 45% at 88% 8%, rgba(255,61,139,.32), transparent 70%),

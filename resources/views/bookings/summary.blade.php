@@ -13,7 +13,7 @@
         <span class="grid place-items-center w-12 h-12 rounded-full bg-emerald-50 text-emerald-600 shrink-0"><i data-lucide="circle-check" class="w-6 h-6"></i></span>
         <div>
             <div class="eyebrow text-muted">Pesanan #{{ $booking->code }}</div>
-            <h1 class="text-3xl font-semibold tracking-tight mt-1">Ringkasan Pesanan</h1>
+            <h1 class="text-3xl sm:text-[40px] font-extrabold tracking-[-.03em] leading-tight mt-1">Ringkasan Pesanan</h1>
             <p class="text-[13px] text-muted mt-1">Pesanan sudah tersimpan. Langkah terakhir: kirim detail ini ke WhatsApp tim kami untuk negosiasi & kesepakatan harga.</p>
         </div>
     </div>
@@ -85,18 +85,18 @@
                 {{-- Buka WA di tab baru; tab ini beralih ke halaman detail booking (status negosiasi) --}}
                 <a href="{{ route('orders.whatsapp', $booking->access_token) }}" target="_blank" rel="noopener"
                    @click="setTimeout(() => window.location = @js(route('bookings.show', $booking)), 800)"
-                   class="mt-4 w-full h-11 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-[13px] font-bold flex items-center justify-center gap-2">
+                   class="mt-4 w-full h-11 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-[13px] font-bold flex items-center justify-center gap-2">
                     <i data-lucide="send" class="w-4 h-4"></i> Chat via WhatsApp
                 </a>
                 <button type="button" @click="navigator.clipboard.writeText(@js($message)); copied = 'msg'; setTimeout(() => copied = '', 2000)"
-                        class="mt-2 w-full h-10 rounded-full bg-soft text-[12px] font-semibold flex items-center justify-center gap-2">
+                        class="mt-2 w-full h-10 rounded-xl bg-soft text-[12px] font-semibold flex items-center justify-center gap-2">
                     <i data-lucide="copy" class="w-4 h-4"></i> <span x-text="copied === 'msg' ? 'Pesan disalin!' : 'Salin teks pesan'">Salin teks pesan</span>
                 </button>
             </div>
 
             <div class="bg-soft rounded-2xl p-4 text-[11.5px]">
                 <div class="font-semibold flex items-center gap-1.5"><i data-lucide="bookmark" class="w-3.5 h-3.5"></i> Simpan link ringkasan ini</div>
-                <p class="text-muted mt-1">Pesanan ini juga tersimpan di <a href="{{ route('bookings.index') }}" class="font-semibold text-ink underline">My Bookings</a> pada browser ini. Link di bawah ikut terkirim di chat WhatsApp, jadi bisa dibuka dari perangkat lain.</p>
+                <p class="text-muted mt-1">Pesanan ini juga tersimpan di <a href="{{ route('bookings.index') }}" class="font-semibold text-brand hover:underline">My Bookings</a> pada browser ini. Link di bawah ikut terkirim di chat WhatsApp, jadi bisa dibuka dari perangkat lain.</p>
                 <button type="button" @click="navigator.clipboard.writeText(@js($booking->summary_url)); copied = 'link'; setTimeout(() => copied = '', 2000)"
                         class="mt-2 font-semibold underline" x-text="copied === 'link' ? 'Link disalin!' : 'Salin link'">Salin link</button>
             </div>

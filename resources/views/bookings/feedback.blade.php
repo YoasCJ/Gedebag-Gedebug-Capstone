@@ -1,5 +1,5 @@
 <section id="feedback" class="mt-5 rounded-2xl border border-line p-5">
-    <h2 class="text-lg font-semibold">Feedback booking</h2>
+    <h2 class="text-lg font-bold">Feedback booking</h2>
     @if ($booking->feedback)
         <p class="text-sm mt-2">Terima kasih. Rating Anda {{ $booking->feedback->rating }} / 5.</p>
         @if ($booking->feedback->comment)
@@ -19,7 +19,7 @@
             <label class="block text-sm font-semibold">Komentar (opsional)
                 <textarea name="comment" maxlength="1000" rows="3" class="w-full mt-1 rounded-lg border border-line p-3 font-normal">{{ old('comment') }}</textarea>
             </label>
-            <button class="rounded-full bg-ink text-white px-4 py-2 text-sm font-semibold">Kirim feedback</button>
+            <button class="rounded-xl bg-ink hover:bg-brand text-white transition px-4 py-2 text-sm font-semibold">Kirim feedback</button>
         </form>
     @endif
 </section>

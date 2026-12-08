@@ -10,11 +10,11 @@
     ])->values();
     $minDate = today()->addDay()->toDateString();
     $u = auth()->user(); // opsional: checkout tidak wajib login, data hanya dipakai untuk isian awal
-    $input = 'w-full h-11 px-4 rounded-xl border border-line bg-white text-sm outline-none focus:border-ink';
+    $input = 'w-full h-11 px-4 rounded-xl border border-line bg-white text-sm outline-none focus:border-brand focus:ring-4 focus:ring-brand/10';
 @endphp
-<div class="max-w-[1180px] mx-auto px-4 sm:px-6 pt-10">
-    <div class="eyebrow flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-ink"></span> Checkout</div>
-    <h1 class="text-3xl font-semibold tracking-tight mt-2">Data Pemesan & Detail Event</h1>
+<div class="max-w-[1240px] mx-auto px-4 sm:px-6 pt-10">
+    <div class="eyebrow flex items-center gap-2 text-brand"><span class="w-1.5 h-1.5 rounded-full grad"></span> Checkout</div>
+    <h1 class="text-3xl sm:text-[40px] font-extrabold tracking-[-.03em] leading-tight mt-2">Data Pemesan & Detail Event</h1>
     <p class="text-[13px] text-muted mt-1">Tanpa perlu login. Setelah dikirim, harga final dinegosiasikan langsung dengan tim kami lewat WhatsApp.</p>
 
     <form action="{{ route('checkout') }}" method="POST" class="grid lg:grid-cols-[1fr_360px] gap-8 mt-8 items-start"
@@ -101,7 +101,7 @@
                 </div>
                 <div>
                     <label class="text-[12px] font-semibold">Catatan / Rider khusus</label>
-                    <textarea name="notes" rows="3" class="w-full px-4 py-3 rounded-xl border border-line text-sm outline-none focus:border-ink mt-1">{{ old('notes') }}</textarea>
+                    <textarea name="notes" rows="3" class="w-full px-4 py-3 rounded-xl border border-line text-sm outline-none focus:border-brand focus:ring-4 focus:ring-brand/10 mt-1">{{ old('notes') }}</textarea>
                 </div>
             </div>
         </div>
@@ -124,7 +124,7 @@
                 <span class="font-semibold">Estimasi Total</span><span class="text-xl font-bold" x-text="rp(total)">{{ rupiah($totals['total']) }}</span>
             </div>
             <p class="text-[11px] text-muted mt-2">Harga di atas masih estimasi. Harga final & pembayaran disepakati lewat WhatsApp. Jadwal di-hold {{ setting('hold_hours', 48) }} jam.</p>
-            <button class="mt-5 w-full h-11 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-[13px] font-bold flex items-center justify-center gap-2">
+            <button class="mt-5 w-full h-11 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-[13px] font-bold flex items-center justify-center gap-2">
                 <i data-lucide="message-circle" class="w-4 h-4"></i> Kirim Pesanan & Negosiasi via WA
             </button>
         </aside>

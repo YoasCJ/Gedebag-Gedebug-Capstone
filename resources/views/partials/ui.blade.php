@@ -1,4 +1,4 @@
-{{-- Komponen kecil yang dipakai ulang. Pakai: @include('partials.ui', ['ui' => 'logo|tech-specs|badges|product|package', ...]) --}}
+{{-- Komponen kecil yang dipakai ulang. Pakai: @include('partials.ui', ['ui' => 'logo|tech-specs|badges|page-hero|product|package', ...]) --}}
 @switch($ui)
 @case('logo')
     <a href="{{ route('home') }}" class="flex items-center gap-2 shrink-0">
@@ -30,95 +30,92 @@
     @endif
     @break
 
-@case('product'){{-- Kartu produk / talent. Variabel: $product --}}
+@case('page-hero'){{-- Banner halaman (foto konser dari Banner Beranda). Variabel: $eyebrow, $title, $grad (opsional), $subtitle, $slide (urutan banner), $chip (opsional) --}}
+    @php($heroSlides = \App\Models\HeroSlide::where('is_active', true)->orderBy('sort_order')->get())
+    @php($heroImg = ($heroSlides->get($slide ?? 0) ?? $heroSlides->first())?->image_url)
+    <section class="relative mt-5 rounded-[28px] overflow-hidden bg-ink text-white isolate">
+        @if ($heroImg)<img src="{{ $heroImg }}" alt="" class="absolute inset-0 -z-10 w-full h-full object-cover">@else<div class="absolute inset-0 -z-10 stage-glow"></div>@endif
+        <div class="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(8,10,9,.92)_0%,rgba(8,10,9,.62)_50%,rgba(8,10,9,.12)_100%)]"></div>
+        <div class="pointer-events-none absolute inset-0 -z-10 stage-beams opacity-50"></div>
+        <div class="px-7 sm:px-12 py-10 sm:py-14 max-w-2xl">
+            @if (! empty($eyebrow))<div class="text-[12px] font-bold tracking-[.16em] uppercase text-brand-light">{{ $eyebrow }}</div>@endif
+            <h1 class="text-[32px] sm:text-[46px] font-extrabold tracking-[-.04em] leading-[1.05] mt-3">{{ $title }} @if (! empty($grad))<span class="text-grad">{{ $grad }}</span>@endif</h1>
+            @if (! empty($subtitle))<p class="text-[14px] sm:text-[15.5px] text-white/75 leading-relaxed mt-4 max-w-lg">{{ $subtitle }}</p>@endif
+            @if (! empty($chip))<div class="inline-flex items-center gap-2 mt-6 rounded-full bg-white/10 border border-white/20 backdrop-blur px-4 h-9 text-[12px] font-semibold"><i data-lucide="shield-check" class="w-4 h-4 text-brand-light"></i> {{ $chip }}</div>@endif
+        </div>
+    </section>
+    @break
+
+@case('product'){{-- Kartu produk / talent (sama dengan kartu di beranda). Variabel: $product --}}
     @php($isPhoto = $product->category?->card_style === 'photo')
-    <div class="group bg-white border border-line rounded-2xl p-2.5 shadow-card flex flex-col">
-        <div class="relative aspect-[4/3] rounded-lg overflow-hidden {{ $isPhoto ? 'bg-ink' : 'bg-soft' }}">
+    <div class="lift group bg-white border border-line rounded-2xl p-2.5 flex flex-col">
+        <div class="relative aspect-[4/3] rounded-xl overflow-hidden {{ $isPhoto ? 'bg-ink' : 'bg-soft' }}">
             <img src="{{ $product->image_url }}" alt="{{ $product->name }}" loading="lazy"
-                 class="w-full h-full {{ $isPhoto ? 'object-cover' : 'object-contain p-3 mix-blend-multiply' }} group-hover:scale-[1.03] transition duration-500">
+                 class="w-full h-full {{ $isPhoto ? 'object-cover' : 'object-contain p-4 mix-blend-multiply' }} group-hover:scale-[1.05] transition duration-700">
             <button type="button" onclick="toggleWish(this, '{{ route('wishlist.toggle', ['product', $product->id]) }}')"
-                    class="heart {{ in_array('product-'.$product->id, $wishKeys ?? []) ? 'is-saved' : '' }} absolute top-2 right-2 grid place-items-center w-7 h-7 rounded-full bg-white/90 border border-line shadow-sm">
-                <i data-lucide="heart" class="w-3.5 h-3.5"></i>
+                    class="heart {{ in_array('product-'.$product->id, $wishKeys ?? []) ? 'is-saved' : '' }} absolute top-2.5 right-2.5 grid place-items-center w-9 h-9 rounded-full bg-white shadow-sm" aria-label="Simpan ke wishlist">
+                <i data-lucide="heart" class="w-4 h-4"></i>
             </button>
         </div>
-        <div class="px-1.5 pt-3 pb-1 flex-1 flex flex-col">
-            <h3 class="text-[13px] font-semibold leading-tight">{{ $product->name }}</h3>
-            <p class="text-[11px] text-muted mt-0.5 line-clamp-1">{{ $product->subtitle }}</p>
-            <a href="{{ route('products.availability', $product) }}" class="inline-flex items-center gap-1 mt-1.5 text-[11px] font-semibold text-brand hover:underline"><i data-lucide="calendar-days" class="w-3 h-3"></i> Cek jadwal</a>
-            <div class="flex items-end justify-between mt-auto pt-3">
+        <div class="px-1.5 pt-3.5 pb-1 flex-1 flex flex-col">
+            <h3 class="text-[15px] font-bold leading-snug">{{ $product->name }}</h3>
+            <p class="text-[12px] text-muted mt-0.5 line-clamp-1">{{ $product->subtitle }}</p>
+            <a href="{{ route('products.availability', $product) }}" class="inline-flex items-center gap-1 mt-2 text-[12px] font-semibold text-brand hover:underline"><i data-lucide="calendar-days" class="w-3.5 h-3.5"></i> Cek jadwal</a>
+            <div class="flex items-end justify-between mt-auto pt-4">
                 <div>
-                    <div class="text-[14px] font-bold">{{ rupiah($product->price) }}</div>
-                    <div class="text-[10px] text-muted">/{{ $product->unit }}</div>
+                    <div class="text-[14px] sm:text-[16px] font-extrabold whitespace-nowrap">{{ rupiah($product->price) }}</div>
+                    <div class="text-[11px] text-muted">/{{ $product->unit }}</div>
                 </div>
                 <form action="{{ route('cart.product', $product) }}" method="POST">@csrf
-                    <button class="grid place-items-center w-9 h-9 rounded-full grad grad-hover text-white" title="Tambah ke keranjang">
-                        <i data-lucide="plus" class="w-4 h-4"></i>
-                    </button>
+                    <button class="grid place-items-center w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-ink hover:bg-brand text-white transition shrink-0" title="Tambah ke keranjang"><i data-lucide="plus" class="w-4 h-4"></i></button>
                 </form>
             </div>
         </div>
     </div>
     @break
 
-@case('package'){{-- Kartu paket. Variabel: $package, $variant ('compact' beranda / 'full' halaman paket) --}}
+@case('package'){{-- Kartu paket (sama dengan kartu di beranda). Variabel: $package, $variant ('compact' / 'full') --}}
     @php($variant = $variant ?? 'full')
     @php($saved = in_array('package-'.$package->id, $wishKeys ?? []))
-    @if ($variant === 'compact')
-        <div class="group bg-white border border-line rounded-2xl p-2.5 shadow-card flex flex-col">
-            <a href="{{ route('packages.show', $package->slug) }}" class="relative block aspect-[4/3] rounded-lg overflow-hidden bg-ink">
-                <img src="{{ $package->image_url }}" alt="{{ $package->name }}" loading="lazy" class="w-full h-full object-cover group-hover:scale-[1.03] transition duration-500">
-                <button type="button" onclick="event.preventDefault(); toggleWish(this, '{{ route('wishlist.toggle', ['package', $package->id]) }}')"
-                        class="heart {{ $saved ? 'is-saved' : '' }} absolute top-2 right-2 grid place-items-center w-7 h-7 rounded-full bg-white/90 shadow-sm">
-                    <i data-lucide="heart" class="w-3.5 h-3.5"></i>
-                </button>
-            </a>
-            <div class="px-1.5 pt-3 pb-1 flex-1 flex flex-col">
-                <a href="{{ route('packages.show', $package->slug) }}" class="text-[13px] font-semibold leading-tight hover:underline">{{ $package->name }}</a>
-                <p class="text-[11px] text-muted mt-0.5 line-clamp-1">{{ $package->summary }}</p>
-                <div class="flex items-end justify-between mt-auto pt-3">
-                    <div>
-                        <div class="text-[14px] font-bold">{{ rupiah($package->price) }}</div>
-                        <div class="text-[10px] text-muted">/{{ $package->unit }}</div>
-                    </div>
+    @php($soldOut = $variant === 'full' && ($package->available ?? 1) < 1)
+    <div class="lift group bg-white border border-line rounded-2xl p-2.5 flex flex-col">
+        <a href="{{ route('packages.show', $package->slug) }}" class="relative block aspect-[4/3] rounded-xl overflow-hidden bg-ink">
+            <img src="{{ $package->image_url }}" alt="{{ $package->name }}" loading="lazy" class="w-full h-full object-cover group-hover:scale-[1.05] transition duration-700">
+            @if ($package->tier)<span class="absolute left-2.5 bottom-2.5 text-[10.5px] font-bold uppercase tracking-wider px-2 py-1 rounded-md bg-white/95 text-ink">{{ $package->tier }}</span>@endif
+            <button type="button" onclick="event.preventDefault(); toggleWish(this, '{{ route('wishlist.toggle', ['package', $package->id]) }}')"
+                    class="heart {{ $saved ? 'is-saved' : '' }} absolute top-2.5 right-2.5 grid place-items-center w-9 h-9 rounded-full bg-white shadow-sm" aria-label="Simpan ke wishlist">
+                <i data-lucide="heart" class="w-4 h-4"></i>
+            </button>
+        </a>
+        <div class="px-1.5 pt-3.5 pb-1 flex-1 flex flex-col">
+            <a href="{{ route('packages.show', $package->slug) }}" class="text-[15px] font-bold leading-snug hover:text-brand">{{ $package->name }}</a>
+            <div class="text-[12px] text-muted mt-0.5">{{ $package->category?->name ?? $package->badge }}</div>
+            @if ($variant === 'full')
+                <p class="text-[12px] text-muted mt-2 line-clamp-2">{{ $package->summary }}</p>
+            @endif
+            <div class="flex flex-wrap gap-x-3 gap-y-1 text-[12px] text-muted mt-2.5">
+                @if ($package->capacity_max)<span class="flex items-center gap-1"><i data-lucide="users" class="w-3.5 h-3.5"></i>{{ number_format($package->capacity_min, 0, ',', '.') }}–{{ number_format($package->capacity_max, 0, ',', '.') }}</span>@endif
+                @if ($package->power_watts)<span class="flex items-center gap-1"><i data-lucide="zap" class="w-3.5 h-3.5"></i>{{ number_format($package->power_watts, 0, ',', '.') }} W</span>@endif
+            </div>
+            @if ($variant === 'full')
+                <div class="flex items-center gap-1.5 text-[11.5px] font-semibold mt-3">
+                    <span class="w-1.5 h-1.5 rounded-full {{ $soldOut ? 'bg-red-500' : 'bg-emerald-500' }}"></span>
+                    {{ $soldOut ? 'Stok habis' : 'Tersedia · jadwal dicek saat checkout' }}
+                </div>
+            @endif
+            <div class="flex items-end justify-between mt-auto pt-4">
+                <div>
+                    <div class="text-[14px] sm:text-[16px] font-extrabold whitespace-nowrap">{{ rupiah($package->price) }}</div>
+                    <div class="text-[11px] text-muted">/{{ $package->unit }}</div>
+                </div>
+                <div class="flex items-center gap-2">
+                    @if ($variant === 'full')<a href="{{ route('packages.show', $package->slug) }}" class="hidden sm:block text-[12px] font-semibold hover:text-brand">Detail</a>@endif
                     <form action="{{ route('cart.package', $package) }}" method="POST">@csrf
-                        <button class="grid place-items-center w-9 h-9 rounded-full grad grad-hover text-white"><i data-lucide="plus" class="w-4 h-4"></i></button>
+                        <button class="grid place-items-center w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-ink hover:bg-brand text-white transition shrink-0 disabled:opacity-40" title="Tambah ke keranjang" @disabled($soldOut)><i data-lucide="plus" class="w-4 h-4"></i></button>
                     </form>
                 </div>
             </div>
         </div>
-    @else
-        <div class="group bg-white border border-line rounded-2xl overflow-hidden shadow-card flex flex-col">
-            <a href="{{ route('packages.show', $package->slug) }}" class="relative block aspect-[4/3] overflow-hidden bg-ink">
-                <img src="{{ $package->image_url }}" alt="{{ $package->name }}" loading="lazy" class="w-full h-full object-cover group-hover:scale-[1.03] transition duration-500">
-                @if ($package->badge)
-                    <span class="absolute left-3 bottom-3 bg-ink/85 text-white text-[10px] font-bold tracking-[.12em] uppercase px-2.5 py-1 rounded">{{ $package->badge }}</span>
-                @endif
-                <button type="button" onclick="event.preventDefault(); toggleWish(this, '{{ route('wishlist.toggle', ['package', $package->id]) }}')"
-                        class="heart {{ $saved ? 'is-saved' : '' }} absolute top-3 right-3 grid place-items-center w-9 h-9 rounded-full bg-white/90 shadow-sm">
-                    <i data-lucide="heart" class="w-4 h-4"></i>
-                </button>
-            </a>
-            <div class="p-4 flex-1 flex flex-col">
-                <a href="{{ route('packages.show', $package->slug) }}" class="text-[15px] font-semibold leading-snug hover:underline">{{ $package->name }}</a>
-                <p class="text-[11.5px] text-muted mt-1 line-clamp-2">{{ $package->summary }}</p>
-                <div class="flex items-center gap-1.5 text-[10.5px] font-semibold mt-4 tracking-wide">
-                    <span class="w-1.5 h-1.5 rounded-full {{ ($package->available ?? 1) > 0 ? 'bg-emerald-500' : 'bg-red-500' }}"></span>
-                    {{ ($package->available ?? 0) > 0 ? 'Tersedia · jadwal dicek saat checkout' : 'Stok habis' }}
-                </div>
-                <div class="flex items-end justify-between mt-2">
-                    <div>
-                        <div class="text-[15px] font-bold">{{ rupiah($package->price) }}</div>
-                        <div class="text-[10.5px] text-muted">/ {{ $package->unit }}</div>
-                    </div>
-                    <div class="flex items-center gap-2">
-                        <a href="{{ route('packages.show', $package->slug) }}" class="text-[12px] font-semibold hover:underline">Details</a>
-                        <form action="{{ route('cart.package', $package) }}" method="POST">@csrf
-                            <button class="grid place-items-center w-9 h-9 rounded-full grad grad-hover text-white" @disabled(($package->available ?? 1) < 1)><i data-lucide="plus" class="w-4 h-4"></i></button>
-                        </form>
-                    </div>
-                </div>
-            </div>
-        </div>
-    @endif
+    </div>
     @break
 @endswitch

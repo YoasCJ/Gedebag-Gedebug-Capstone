@@ -9,7 +9,7 @@
 
 @section('subbar')
 <div class="bg-white border-b border-line">
-    <div class="max-w-[1180px] mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center gap-3 text-[11px]">
+    <div class="max-w-[1240px] mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center gap-3 text-[11px]">
         <a href="{{ route('home') }}" class="hover:underline">Home</a><i data-lucide="chevron-right" class="w-3 h-3 text-muted"></i>
         <a href="{{ route('packages') }}" class="hover:underline">Packages</a><i data-lucide="chevron-right" class="w-3 h-3 text-muted"></i>
         <span class="font-semibold">{{ $package->name }}</span>
@@ -23,7 +23,7 @@
 @endsection
 
 @section('content')
-<div class="max-w-[1180px] mx-auto px-4 sm:px-6 pt-8"
+<div class="max-w-[1240px] mx-auto px-4 sm:px-6 pt-8"
      x-data="{ base: {{ $package->price }}, addons: {}, get extra() { return Object.values(this.addons).reduce((a, b) => a + b, 0) }, get total() { return this.base + this.extra }, img: 0 }">
     <div class="grid lg:grid-cols-[1fr_400px] gap-8 items-start">
         {{-- KIRI --}}
@@ -34,7 +34,7 @@
                 @endforeach
                 <div class="absolute top-3 left-3 flex flex-wrap gap-1.5">
                     @foreach ($package->tags ?? [] as $i => $tag)
-                        <span class="text-[10px] font-bold tracking-[.1em] uppercase px-2.5 py-1 rounded {{ $i === 0 ? 'bg-ink text-white' : 'bg-white text-ink' }}">{{ $tag }}</span>
+                        <span class="text-[10px] font-bold tracking-[.1em] uppercase px-2.5 py-1 rounded {{ $i === 0 ? 'grad text-white' : 'bg-white text-ink' }}">{{ $tag }}</span>
                     @endforeach
                 </div>
                 <form action="{{ route('wishlist.toggle', ['package', $package->id]) }}" method="POST" class="absolute top-3 right-3">@csrf
@@ -44,7 +44,7 @@
             @if (count($images) > 1)
                 <div class="grid grid-cols-4 gap-2 mt-2">
                     @foreach (array_slice($images, 0, 4) as $k => $src)
-                        <button @click="img = {{ $k }}" :class="img === {{ $k }} ? 'ring-2 ring-ink' : 'opacity-80 hover:opacity-100'" class="aspect-[4/3] rounded-lg overflow-hidden bg-soft">
+                        <button @click="img = {{ $k }}" :class="img === {{ $k }} ? 'ring-2 ring-brand' : 'opacity-80 hover:opacity-100'" class="aspect-[4/3] rounded-lg overflow-hidden bg-soft">
                             <img src="{{ $src }}" alt="" class="w-full h-full object-cover">
                         </button>
                     @endforeach
@@ -55,7 +55,7 @@
                 {{ $package->series_label }}
                 @if ($package->capacity_max) • Capacity: {{ $package->capacity_min }} – {{ $package->capacity_max }} pax @endif
             </div>
-            <h1 class="text-3xl font-semibold tracking-tight mt-1.5">{{ $package->name }}</h1>
+            <h1 class="text-3xl sm:text-[40px] font-extrabold tracking-[-.03em] leading-tight mt-1.5">{{ $package->name }}</h1>
             <p class="text-[13px] text-muted mt-2 leading-relaxed">{{ $package->description }}</p>
 
             {{-- Isi paket --}}
@@ -63,7 +63,7 @@
             <div class="mt-7 border border-line rounded-2xl p-3" x-data="{ t: '{{ $groups->keys()->first() }}' }">
                 <div class="flex flex-wrap gap-2 mb-3">
                     @foreach ($groups as $type => $g)
-                        <button @click="t = '{{ $type }}'" :class="t === '{{ $type }}' ? 'bg-ink text-white' : 'bg-soft'" class="h-8 px-3.5 rounded-full text-[11.5px] font-semibold flex items-center gap-1.5">
+                        <button @click="t = '{{ $type }}'" :class="t === '{{ $type }}' ? 'grad text-white' : 'bg-soft'" class="h-8 px-3.5 rounded-full text-[11.5px] font-semibold flex items-center gap-1.5">
                             <i data-lucide="{{ ['hardware' => 'speaker', 'talent' => 'users', 'service' => 'circle-check'][$type] }}" class="w-3.5 h-3.5"></i>
                             {{ $g['label'] }} ({{ $g['items']->count() }})
                         </button>
@@ -92,7 +92,7 @@
                 <div class="flex items-start justify-between">
                     <div>
                         <div class="eyebrow text-muted">Dynamic Rig Configuration</div>
-                        <h2 class="text-lg font-semibold mt-1">Customize Your Production</h2>
+                        <h2 class="text-lg font-bold mt-1">Customize Your Production</h2>
                         <p class="text-[11.5px] text-muted">Butuh coverage tambahan, video switching, atau hiburan live? Centang add-on di bawah:</p>
                     </div>
                     <span class="text-[10.5px] text-muted">Instant Price Update</span>
@@ -100,7 +100,7 @@
                 <div class="space-y-2 mt-4">
                     @foreach ($package->addons as $addon)
                         <label class="flex items-center gap-3 bg-soft rounded-xl px-4 py-3 cursor-pointer hover:bg-line/60">
-                            <input type="checkbox" form="add-package" name="addons[]" value="{{ $addon->id }}" class="w-4 h-4 accent-black"
+                            <input type="checkbox" form="add-package" name="addons[]" value="{{ $addon->id }}" class="w-4 h-4 accent-[#7C5CFF]"
                                    @change="$event.target.checked ? addons[{{ $addon->id }}] = {{ $addon->price }} : delete addons[{{ $addon->id }}]">
                             <div class="min-w-0">
                                 <div class="text-[13.5px] font-semibold">{{ $addon->name }}</div>
@@ -122,7 +122,7 @@
             <div class="border border-line rounded-2xl p-5 shadow-card">
                 <div class="flex items-start justify-between">
                     <div class="eyebrow text-muted">Package Total</div>
-                    @if ($package->tier)<span class="bg-ink text-white text-[10px] font-bold px-2 py-0.5 rounded">{{ $package->tier }}</span>@endif
+                    @if ($package->tier)<span class="grad text-white text-[10px] font-bold px-2 py-0.5 rounded">{{ $package->tier }}</span>@endif
                 </div>
                 <div class="mt-1"><span class="text-3xl font-bold tracking-tight" x-text="'Rp ' + total.toLocaleString('id-ID')">{{ rupiah($package->price) }}</span> <span class="text-[11px] text-muted">/ {{ $package->unit ?: 'paket' }}</span></div>
 
@@ -145,12 +145,12 @@
                 </div>
 
                 <form id="add-package" action="{{ route('cart.package', $package) }}" method="POST" class="mt-5 space-y-2">@csrf
-                    <button name="checkout" value="1" @disabled(! $package->available) class="w-full h-11 rounded-full bg-ink text-white text-[13px] font-bold flex items-center justify-center gap-2 disabled:opacity-40">
+                    <button name="checkout" value="1" @disabled(! $package->available) class="w-full h-12 rounded-xl grad grad-hover text-white text-[13px] font-bold flex items-center justify-center gap-2 disabled:opacity-40">
                         <i data-lucide="shopping-bag" class="w-4 h-4"></i> Add Package to Cart <i data-lucide="arrow-right" class="w-4 h-4"></i>
                     </button>
                 </form>
                 <form action="{{ route('wishlist.toggle', ['package', $package->id]) }}" method="POST">@csrf
-                    <button class="w-full h-10 rounded-full bg-soft text-[12px] font-semibold flex items-center justify-center gap-2 mt-2">
+                    <button class="w-full h-10 rounded-xl bg-soft text-[12px] font-semibold flex items-center justify-center gap-2 mt-2">
                         <i data-lucide="bookmark" class="w-4 h-4"></i> {{ $saved ? 'Remove from Wishlist' : 'Save Configuration to Wishlist' }}
                     </button>
                 </form>
@@ -172,34 +172,15 @@
 
 {{-- PAKET TERKAIT --}}
 @if ($related->isNotEmpty())
-<section class="bg-soft/70 mt-16 py-12">
-    <div class="max-w-[1180px] mx-auto px-4 sm:px-6">
+<section class="mt-16 pb-4">
+    <div class="max-w-[1240px] mx-auto px-4 sm:px-6">
         <div class="flex items-end justify-between mb-5">
-            <div><div class="eyebrow text-muted">Complementary Solutions</div><h2 class="text-2xl font-semibold tracking-tight mt-1">Related Production Packages</h2></div>
+            <div><h2 class="text-[15px] font-extrabold tracking-[.1em] uppercase">Related Production Packages</h2><p class="text-[13px] text-muted mt-1">Complementary solutions untuk acaramu.</p></div>
             <a href="{{ route('packages') }}" class="text-[12px] font-semibold flex items-center gap-1 hover:underline">View All Packages <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></a>
         </div>
-        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            @foreach ($related as $r)
-                <div class="bg-white rounded-2xl overflow-hidden border border-line shadow-card flex flex-col">
-                    <a href="{{ route('packages.show', $r->slug) }}" class="relative block aspect-[16/10] bg-ink">
-                        <img src="{{ $r->image_url }}" alt="{{ $r->name }}" class="w-full h-full object-cover">
-                        @if ($r->badge)<span class="absolute left-3 bottom-3 bg-white text-ink text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded">{{ $r->badge }}</span>@endif
-                    </a>
-                    <div class="p-4 flex-1 flex flex-col">
-                        <a href="{{ route('packages.show', $r->slug) }}" class="text-[14px] font-semibold hover:underline">{{ $r->name }}</a>
-                        <p class="text-[11px] text-muted mt-1 line-clamp-2">{{ $r->summary }}</p>
-                        <div class="flex gap-3 text-[10.5px] font-semibold mt-2">
-                            @if ($r->capacity_max)<span class="flex items-center gap-1"><i data-lucide="users" class="w-3 h-3"></i> Up to {{ number_format($r->capacity_max, 0, ',', '.') }} Pax</span>@endif
-                            @if ($r->power_watts)<span class="flex items-center gap-1"><i data-lucide="zap" class="w-3 h-3"></i> {{ number_format($r->power_watts, 0, ',', '.') }} Watts</span>@endif
-                        </div>
-                        <div class="flex items-end justify-between mt-auto pt-4">
-                            <div><div class="text-[15px] font-bold">{{ rupiah($r->price) }}</div><div class="text-[10.5px] text-muted">/ {{ $r->unit }}</div></div>
-                            <form action="{{ route('cart.package', $r) }}" method="POST">@csrf
-                                <button class="grid place-items-center w-9 h-9 rounded-full bg-ink text-white"><i data-lucide="plus" class="w-4 h-4"></i></button>
-                            </form>
-                        </div>
-                    </div>
-                </div>
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            @foreach ($related as $package)
+                @include('partials.ui', ['ui' => 'package', 'variant' => 'compact'])
             @endforeach
         </div>
     </div>

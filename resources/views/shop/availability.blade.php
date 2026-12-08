@@ -8,13 +8,13 @@
     <div class="flex justify-between items-center mt-5 mb-3">
         <div>
             @if ($month->gt($firstMonth))
-                <a href="{{ route('products.availability', [$product, 'month' => $month->copy()->subMonth()->format('Y-m')]) }}" class="text-sm underline">← Sebelumnya</a>
+                <a href="{{ route('products.availability', [$product, 'month' => $month->copy()->subMonth()->format('Y-m')]) }}" class="text-sm font-semibold text-brand hover:underline">← Sebelumnya</a>
             @endif
         </div>
         <h2 class="font-semibold">{{ $month->translatedFormat('F Y') }}</h2>
         <div>
             @if ($month->lt($lastMonth))
-                <a href="{{ route('products.availability', [$product, 'month' => $month->copy()->addMonth()->format('Y-m')]) }}" class="text-sm underline">Berikutnya →</a>
+                <a href="{{ route('products.availability', [$product, 'month' => $month->copy()->addMonth()->format('Y-m')]) }}" class="text-sm font-semibold text-brand hover:underline">Berikutnya →</a>
             @endif
         </div>
     </div>
