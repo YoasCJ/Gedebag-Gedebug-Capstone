@@ -22,6 +22,8 @@
         <div class="absolute inset-0 bg-[radial-gradient(60%_80%_at_70%_30%,rgba(124,92,255,.45),transparent_70%)]"></div>
     @endforelse
     <div class="absolute inset-0 bg-[linear-gradient(90deg,rgba(8,10,9,.92)_0%,rgba(8,10,9,.7)_40%,rgba(8,10,9,.15)_75%),linear-gradient(0deg,rgba(8,10,9,.95)_0%,rgba(8,10,9,0)_45%)]"></div>
+    <div class="pointer-events-none absolute inset-0 stage-glow"></div>
+    <div class="pointer-events-none absolute inset-0 stage-beams"></div>
 
     <div class="relative max-w-[1240px] mx-auto px-4 sm:px-6 pt-32 sm:pt-40 pb-12">
         @forelse ($slides as $k => $s)
@@ -30,11 +32,11 @@
                     <span class="w-2 h-2 rounded-full bg-[#ff4d4d] shadow-[0_0_0_4px_rgba(255,77,77,.25)]"></span>{{ $s->eyebrow ?: setting('support_region', 'Bandung, Jawa Barat') }}
                 </span>
                 <h1 class="text-[44px] sm:text-[64px] lg:text-[88px] font-extrabold tracking-[-.045em] leading-[1] mt-6">
-                    {{ $s->title_bold }} @if ($s->title_light)<span class="hl">{{ $s->title_light }}</span>@endif
+                    {{ $s->title_bold }} @if ($s->title_light)<span class="hl text-grad">{{ $s->title_light }}</span>@endif
                 </h1>
                 @if ($s->subtitle)<p class="text-[16px] sm:text-[18px] leading-relaxed text-white/75 max-w-xl mt-6">{{ $s->subtitle }}</p>@endif
                 <div class="flex flex-wrap items-center gap-3 mt-8">
-                    <a href="{{ $s->button_url ?: route('packages') }}" class="h-[52px] px-6 rounded-full bg-brand hover:bg-brand-dark transition text-white text-[14.5px] font-bold flex items-center gap-2">{{ $s->button_text ?: 'Lihat paket event' }} <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
+                    <a href="{{ $s->button_url ?: route('packages') }}" class="h-[52px] px-6 rounded-full grad grad-hover text-white text-[14.5px] font-bold flex items-center gap-2">{{ $s->button_text ?: 'Lihat paket event' }} <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
                     @if ($s->secondary_text)
                         <a href="{{ $s->secondary_url ?: '#' }}" target="_blank" class="h-[52px] pl-2 pr-6 rounded-full bg-white/10 border border-white/25 hover:bg-white/15 text-[14.5px] font-bold flex items-center gap-3"><span class="grid place-items-center w-9 h-9 rounded-full bg-white text-ink"><i data-lucide="play" class="w-4 h-4 fill-current"></i></span>{{ $s->secondary_text }}</a>
                     @endif
@@ -42,15 +44,15 @@
             </div>
         @empty
             <div class="max-w-3xl">
-                <h1 class="text-[44px] sm:text-[64px] lg:text-[88px] font-extrabold tracking-[-.045em] leading-[1]">Bikin setiap acara jadi <span class="hl">berkesan.</span></h1>
-                <a href="{{ route('packages') }}" class="mt-8 h-[52px] px-6 rounded-full bg-brand text-white text-[14.5px] font-bold inline-flex items-center gap-2">Lihat paket event <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
+                <h1 class="text-[44px] sm:text-[64px] lg:text-[88px] font-extrabold tracking-[-.045em] leading-[1]">Bikin setiap acara jadi <span class="hl text-grad">berkesan.</span></h1>
+                <a href="{{ route('packages') }}" class="mt-8 h-[52px] px-6 rounded-full grad grad-hover text-white text-[14.5px] font-bold inline-flex items-center gap-2">Lihat paket event <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
             </div>
         @endforelse
 
         @if ($slides->count() > 1)
             <div class="flex gap-2 mt-10">
                 @foreach ($slides as $k => $s)
-                    <button @click="i = {{ $k }}" :class="i === {{ $k }} ? 'w-8 bg-brand' : 'w-2.5 bg-white/40'" class="h-2.5 rounded-full transition-all" aria-label="Slide {{ $k + 1 }}"></button>
+                    <button @click="i = {{ $k }}" :class="i === {{ $k }} ? 'w-8 grad' : 'w-2.5 bg-white/40'" class="h-2.5 rounded-full transition-all" aria-label="Slide {{ $k + 1 }}"></button>
                 @endforeach
             </div>
         @endif
@@ -74,7 +76,7 @@
                 <span class="flex items-center gap-1.5 text-[12px] text-muted"><i data-lucide="map-pin" class="w-3.5 h-3.5"></i> Area layanan</span>
                 <span class="block text-[15px] font-bold mt-0.5 truncate">{{ setting('support_region', 'Bandung, Jawa Barat') }}</span>
             </div>
-            <button class="h-[58px] px-7 rounded-2xl bg-ink hover:bg-brand transition text-white text-[14.5px] font-bold flex items-center justify-center gap-2 shrink-0">Cari paket <i data-lucide="arrow-right" class="w-4 h-4"></i></button>
+            <button class="h-[58px] px-7 rounded-2xl grad grad-hover text-white text-[14.5px] font-bold flex items-center justify-center gap-2 shrink-0">Cari paket <i data-lucide="arrow-right" class="w-4 h-4"></i></button>
         </form>
     </div>
 </section>
@@ -86,7 +88,7 @@
             @for ($r = 0; $r < 2; $r++)@foreach (array_merge($eventTypes ?: ['Wedding', 'Corporate', 'Concert'], $eventTypes ?: ['Gathering', 'Festival']) as $t)<span class="px-7">{{ strtoupper($t) }}</span><span class="text-brand-light">✦</span>@endforeach @endfor
         </div>
     </div>
-    <div class="absolute -left-16 -right-16 top-9 h-16 bg-brand -rotate-2 flex items-center overflow-hidden">
+    <div class="absolute -left-16 -right-16 top-9 h-16 grad -rotate-2 flex items-center overflow-hidden shadow-[0_20px_50px_-15px_rgba(177,75,255,.7)]">
         <div class="marquee flex shrink-0 whitespace-nowrap text-[28px] sm:text-[32px] font-extrabold tracking-tight text-white">
             @for ($r = 0; $r < 2; $r++)@foreach (array_merge($services, $services) as $t)<span class="px-8">{{ strtoupper($t) }}</span><span>✦</span>@endforeach @endfor
         </div>
@@ -125,7 +127,7 @@
                         <button type="button" onclick="toggleWish(this, '{{ route('wishlist.toggle', ['package', $package->id]) }}')" class="heart {{ $saved ? 'is-saved' : '' }} pointer-events-auto grid place-items-center w-9 h-9 rounded-full bg-white/90 text-ink" aria-label="Simpan ke wishlist"><i data-lucide="heart" class="w-4 h-4"></i></button>
                     </div>
                     <div class="absolute inset-x-5 bottom-5">
-                        @if ($package->tier)<span class="inline-block text-[11px] font-bold tracking-[.12em] uppercase text-brand-light">{{ $package->tier }}</span>@endif
+                        @if ($package->tier)<span class="inline-block text-[11px] font-bold tracking-[.12em] uppercase text-grad">{{ $package->tier }}</span>@endif
                         <a href="{{ route('packages.show', $package->slug) }}" class="block text-[22px] font-extrabold tracking-[-.03em] leading-tight mt-1">{{ $package->name }}</a>
                         <p class="text-[13.5px] text-white/75 leading-relaxed mt-2 line-clamp-2">{{ $package->summary }}</p>
                         <div class="flex items-center gap-4 text-[12.5px] text-white/70 mt-3">
@@ -138,7 +140,7 @@
                                 <div class="text-[22px] font-extrabold tracking-tight">{{ rupiah($package->price) }}</div>
                             </div>
                             <form action="{{ route('cart.package', $package) }}" method="POST">@csrf
-                                <button class="grid place-items-center w-12 h-12 rounded-full bg-brand hover:bg-brand-dark transition" title="Tambah ke keranjang"><i data-lucide="plus" class="w-5 h-5"></i></button>
+                                <button class="grid place-items-center w-12 h-12 rounded-full grad grad-hover" title="Tambah ke keranjang"><i data-lucide="plus" class="w-5 h-5"></i></button>
                             </form>
                         </div>
                     </div>
@@ -154,8 +156,10 @@
 
 {{-- ===== PRODUK & TALENT PER KATEGORI (gelap) ===== --}}
 @if ($categories->isNotEmpty())
-<section class="bg-ink text-white py-24" x-data="{ tab: 'all' }">
-    <div class="max-w-[1240px] mx-auto px-4 sm:px-6">
+<section class="relative overflow-hidden bg-ink text-white py-24" x-data="{ tab: 'all' }">
+    <div class="pointer-events-none absolute inset-0 grid-fade"></div>
+    <div class="pointer-events-none absolute inset-0 stage-glow"></div>
+    <div class="relative max-w-[1240px] mx-auto px-4 sm:px-6">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-5">
             <div>
                 <span class="inline-flex items-center gap-2 text-[13px] font-semibold"><span class="w-2 h-2 rounded-full bg-brand shadow-[0_0_0_4px_rgba(124,92,255,.3)]"></span> Sewa satuan</span>
@@ -165,9 +169,9 @@
         </div>
 
         <div class="flex gap-2 overflow-x-auto scrollbar-none mt-8 pb-1">
-            <button @click="tab = 'all'" :class="tab === 'all' ? 'bg-brand border-brand' : 'bg-white/5 hover:bg-white/10'" class="shrink-0 h-11 px-5 rounded-full border border-white/15 text-[13.5px] font-semibold flex items-center gap-2"><i data-lucide="layout-grid" class="w-4 h-4"></i> Semua</button>
+            <button @click="tab = 'all'" :class="tab === 'all' ? 'grad border-transparent' : 'bg-white/5 hover:bg-white/10'" class="shrink-0 h-11 px-5 rounded-full border border-white/15 text-[13.5px] font-semibold flex items-center gap-2"><i data-lucide="layout-grid" class="w-4 h-4"></i> Semua</button>
             @foreach ($categories as $c)
-                <button @click="tab = '{{ $c->slug }}'" :class="tab === '{{ $c->slug }}' ? 'bg-brand border-brand' : 'bg-white/5 hover:bg-white/10'" class="shrink-0 h-11 px-5 rounded-full border border-white/15 text-[13.5px] font-semibold flex items-center gap-2"><i data-lucide="{{ $c->icon ?: 'box' }}" class="w-4 h-4"></i> {{ $c->name }}</button>
+                <button @click="tab = '{{ $c->slug }}'" :class="tab === '{{ $c->slug }}' ? 'grad border-transparent' : 'bg-white/5 hover:bg-white/10'" class="shrink-0 h-11 px-5 rounded-full border border-white/15 text-[13.5px] font-semibold flex items-center gap-2"><i data-lucide="{{ $c->icon ?: 'box' }}" class="w-4 h-4"></i> {{ $c->name }}</button>
             @endforeach
         </div>
 
@@ -205,7 +209,7 @@
             ] as $n => [$icon, $title, $text])
                 <div class="bg-white rounded-[24px] p-6 border border-line">
                     <div class="flex items-center justify-between">
-                        <span class="grid place-items-center w-12 h-12 rounded-2xl bg-brand-soft text-brand"><i data-lucide="{{ $icon }}" class="w-5 h-5"></i></span>
+                        <span class="grid place-items-center w-12 h-12 rounded-2xl grad text-white shadow-[0_10px_24px_-12px_rgba(177,75,255,.9)]"><i data-lucide="{{ $icon }}" class="w-5 h-5"></i></span>
                         <span class="text-[40px] font-extrabold tracking-tight text-transparent [-webkit-text-stroke:1.5px_#d9d3ff]">0{{ $n + 1 }}</span>
                     </div>
                     <h3 class="text-[17px] font-bold mt-6">{{ $title }}</h3>
@@ -229,18 +233,20 @@
         <img src="{{ $cta->image_url }}" alt="" class="absolute inset-0 w-full h-full object-cover saturate-[1.2]">
     @endif
     <div class="absolute inset-0 bg-[linear-gradient(90deg,rgba(8,10,9,.95)_0%,rgba(8,10,9,.78)_45%,rgba(8,10,9,.3)_100%)]"></div>
+    <div class="pointer-events-none absolute inset-0 stage-glow"></div>
+    <div class="pointer-events-none absolute inset-0 stage-beams opacity-70"></div>
     <div class="relative max-w-[1240px] mx-auto px-4 sm:px-6 py-24 sm:py-28">
         <span class="inline-flex items-center gap-2 text-[13px] font-semibold"><span class="w-2 h-2 rounded-full bg-brand shadow-[0_0_0_4px_rgba(124,92,255,.3)]"></span> Konsultasi gratis</span>
-        <h2 class="text-[44px] sm:text-[72px] lg:text-[88px] font-extrabold tracking-[-.045em] leading-[1] mt-5 max-w-4xl">Siap bikin acaramu <span class="hl">pecah?</span></h2>
+        <h2 class="text-[44px] sm:text-[72px] lg:text-[88px] font-extrabold tracking-[-.045em] leading-[1] mt-5 max-w-4xl">Siap bikin acaramu <span class="hl text-grad">pecah?</span></h2>
         <p class="text-[16px] sm:text-[18px] text-white/75 leading-relaxed max-w-xl mt-6">Ceritain venue, jumlah tamu, dan budget-mu. Tim kami bantu racik rig sound, lighting, dan talent yang pas.</p>
         <div class="flex flex-wrap gap-3 mt-8">
-            <a href="{{ $wa }}" target="_blank" class="h-[52px] px-6 rounded-full bg-brand hover:bg-brand-dark transition text-[14.5px] font-bold flex items-center gap-2"><i data-lucide="message-circle" class="w-4 h-4"></i> Speak with Sound Director</a>
+            <a href="{{ $wa }}" target="_blank" class="h-[52px] px-6 rounded-full grad grad-hover text-[14.5px] font-bold flex items-center gap-2"><i data-lucide="message-circle" class="w-4 h-4"></i> Speak with Sound Director</a>
             @include('partials.ui', ['ui' => 'tech-specs', 'class' => 'h-[52px] px-6 rounded-full bg-white/10 border border-white/25 hover:bg-white/15 text-[14.5px] font-bold flex items-center gap-2'])
         </div>
         <div class="flex flex-wrap gap-y-6 mt-14">
             @foreach ([[$categories->sum(fn ($c) => $c->products->count()), 'produk & talent'], [$categories->count(), 'kategori layanan'], [$holdHours.' jam', 'jadwal ditahan setelah checkout']] as $k => [$num, $label])
                 <div class="{{ $k ? 'pl-8 sm:pl-10 border-l border-white/20' : '' }} pr-8 sm:pr-10">
-                    <div class="text-[40px] font-extrabold tracking-tight text-brand-light leading-none">{{ $num }}</div>
+                    <div class="text-[40px] font-extrabold tracking-tight text-grad leading-none">{{ $num }}</div>
                     <div class="text-[13px] text-white/65 mt-2">{{ $label }}</div>
                 </div>
             @endforeach

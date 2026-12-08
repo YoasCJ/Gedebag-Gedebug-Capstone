@@ -44,14 +44,15 @@
         </p>
     </div>
     @can('bookings.view')
-        <a href="{{ route('admin.bookings.calendar') }}" class="h-11 px-5 rounded-xl bg-brand hover:bg-brand-dark transition text-white text-[13.5px] font-bold inline-flex items-center gap-2 shadow-[0_10px_24px_-12px_rgba(124,92,255,.9)] self-start md:self-auto"><i data-lucide="calendar-days" class="w-4 h-4"></i> Buka kalender</a>
+        <a href="{{ route('admin.bookings.calendar') }}" class="h-11 px-5 rounded-xl grad grad-hover text-white text-[13.5px] font-bold inline-flex items-center gap-2 self-start md:self-auto"><i data-lucide="calendar-days" class="w-4 h-4"></i> Buka kalender</a>
     @endcan
 </div>
 
 {{-- Kartu angka --}}
 <div class="grid sm:grid-cols-2 xl:grid-cols-[1.25fr_1fr_1fr_1fr] gap-4 mt-6">
     <div class="relative overflow-hidden rounded-[20px] bg-ink text-white p-5">
-        <div class="pointer-events-none absolute -right-16 -top-20 w-60 h-60 rounded-full bg-[radial-gradient(circle,rgba(124,92,255,.55),transparent_65%)]"></div>
+        <div class="pointer-events-none absolute -right-16 -top-20 w-64 h-64 rounded-full bg-[radial-gradient(circle,rgba(124,92,255,.6),transparent_65%)]"></div>
+        <div class="pointer-events-none absolute -left-10 -bottom-24 w-56 h-56 rounded-full bg-[radial-gradient(circle,rgba(255,61,139,.35),transparent_65%)]"></div>
         <div class="relative flex items-center justify-between text-[13px] text-white/60 font-medium">Pendapatan diterima · {{ $months[now()->month - 1] }}
             <span class="grid place-items-center w-9 h-9 rounded-xl bg-white/10"><i data-lucide="wallet" class="w-4 h-4"></i></span></div>
         <div class="relative text-[30px] font-extrabold tracking-[-.03em] mt-6">{{ rupiah($dash['revenue_month']) }}</div>
@@ -89,7 +90,7 @@
                 @php($on = $m === now()->month)
                 <div class="group relative flex-1 h-full flex flex-col justify-end items-center">
                     <span class="absolute -translate-y-full mb-2 text-[11px] font-bold px-2 py-1 rounded-md bg-ink text-white whitespace-nowrap {{ $on ? '' : 'hidden group-hover:block' }}" style="bottom: {{ max($amount / $maxMonth * 100, 3) }}%">{{ $short($amount) }}</span>
-                    <span class="block w-full rounded-t-[10px] rounded-b-[4px] {{ $on ? 'bg-gradient-to-b from-brand-light to-brand' : 'bg-[#e6e1ff] group-hover:bg-brand-light' }} transition" style="height: {{ max($amount / $maxMonth * 100, 3) }}%"></span>
+                    <span class="block w-full rounded-t-[10px] rounded-b-[4px] {{ $on ? 'bg-[linear-gradient(180deg,#FF5FA2,#B14BFF_45%,#7C5CFF)]' : 'bg-[#e6e1ff] group-hover:bg-brand-light' }} transition" style="height: {{ max($amount / $maxMonth * 100, 3) }}%"></span>
                 </div>
             @endforeach
         </div>
@@ -148,7 +149,7 @@
                         <td class="py-3 pr-2.5"><a href="{{ route('admin.bookings.show', $b) }}" class="font-bold hover:text-brand">#{{ $b->code }}</a><div class="text-[11px] text-muted">{{ $p->method }} · ref {{ \Illuminate\Support\Str::limit($p->reference ?: '-', 10) }}</div><div class="text-[11px] text-muted">{{ $p->created_at->diffForHumans() }}</div></td>
                         <td class="py-3 pr-2.5">
                             <div class="flex items-center gap-2.5">
-                                <span class="grid place-items-center w-8 h-8 rounded-full bg-gradient-to-br from-brand-light to-brand text-white text-[11px] font-bold shrink-0">{{ strtoupper(mb_substr($b->customer_name, 0, 2)) }}</span>
+                                <span class="grid place-items-center w-8 h-8 rounded-full grad text-white text-[11px] font-bold shrink-0">{{ strtoupper(mb_substr($b->customer_name, 0, 2)) }}</span>
                                 <div><div class="font-semibold">{{ $b->customer_name }}</div><div class="text-[11.5px] text-muted">{{ \Illuminate\Support\Str::limit($b->event_name, 18) }} · {{ $b->start_date->locale('id')->translatedFormat('d M') }}</div></div>
                             </div>
                         </td>
@@ -180,7 +181,7 @@
         <div class="divide-y divide-line mt-3">
             @forelse ($upcoming as $k => $b)
                 <a href="{{ route('admin.bookings.show', $b) }}" class="flex gap-3.5 py-3.5 group">
-                    <div class="w-[52px] shrink-0 rounded-[13px] text-center py-1.5 {{ $k === 0 ? 'bg-brand text-white' : 'bg-soft' }}">
+                    <div class="w-[52px] shrink-0 rounded-[13px] text-center py-1.5 {{ $k === 0 ? 'grad text-white' : 'bg-soft' }}">
                         <div class="text-[10.5px] font-bold uppercase {{ $k === 0 ? 'text-white/75' : 'text-muted' }}">{{ $b->start_date->locale('id')->translatedFormat('D') }}</div>
                         <div class="text-[20px] font-extrabold leading-none mt-0.5">{{ $b->start_date->format('d') }}</div>
                     </div>
@@ -192,7 +193,7 @@
                         <div class="text-[12px] text-muted truncate flex items-center gap-1 mt-0.5"><i data-lucide="map-pin" class="w-3.5 h-3.5 shrink-0"></i>#{{ $b->code }} · {{ $b->customer_name }} · {{ $b->venue_name }}</div>
                         <div class="flex gap-1 mt-2" title="{{ \App\Models\Booking::STAGES[$b->stage]['label'] ?? '' }}">
                             @foreach (\App\Models\Booking::STAGES as $i => $stage)
-                                <span class="flex-1 h-[5px] rounded-full {{ $i <= $b->stage ? 'bg-brand' : 'bg-line' }}"></span>
+                                <span class="flex-1 h-[5px] rounded-full {{ $i <= $b->stage ? 'grad' : 'bg-line' }}"></span>
                             @endforeach
                         </div>
                     </div>

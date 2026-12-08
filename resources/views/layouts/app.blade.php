@@ -45,7 +45,24 @@
         @keyframes marquee { from { transform: translateX(0) } to { transform: translateX(-50%) } }
         .marquee { animation: marquee 40s linear infinite; }
         .marquee-rev { animation: marquee 50s linear infinite reverse; }
-        @media (prefers-reduced-motion: reduce) { .marquee, .marquee-rev { animation: none; } }
+        /* ===== Efek cahaya panggung ===== */
+        .grad { background-image: linear-gradient(120deg, #7C5CFF 0%, #B14BFF 50%, #FF3D8B 100%); }
+        .grad-hover { transition: filter .2s, box-shadow .2s; box-shadow: 0 12px 30px -12px rgba(177,75,255,.8); }
+        .grad-hover:hover { filter: brightness(1.08) saturate(1.1); box-shadow: 0 16px 40px -12px rgba(255,61,139,.7); }
+        .text-grad { background: linear-gradient(100deg, #A68FFF 0%, #D07BFF 45%, #FF5FA2 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+        .hl.text-grad::after { background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 20' preserveAspectRatio='none'><defs><linearGradient id='g'><stop offset='0' stop-color='%237C5CFF'/><stop offset='1' stop-color='%23FF3D8B'/></linearGradient></defs><path d='M2 14 C 50 4, 120 4, 198 9' stroke='url(%23g)' stroke-width='5' fill='none' stroke-linecap='round'/></svg>"); }
+        .stage-glow { background:
+            radial-gradient(45% 55% at 12% 0%, rgba(124,92,255,.45), transparent 70%),
+            radial-gradient(35% 45% at 88% 8%, rgba(255,61,139,.32), transparent 70%),
+            radial-gradient(50% 40% at 55% 105%, rgba(56,189,248,.16), transparent 70%); }
+        .stage-beams { background:
+            conic-gradient(from 160deg at 18% -12%, transparent 0deg, rgba(166,143,255,.30) 8deg, transparent 18deg),
+            conic-gradient(from 178deg at 52% -15%, transparent 0deg, rgba(255,95,162,.22) 7deg, transparent 15deg),
+            conic-gradient(from 196deg at 84% -12%, transparent 0deg, rgba(56,189,248,.20) 8deg, transparent 18deg);
+            mix-blend-mode: screen; transform-origin: 50% 0; animation: sway 9s ease-in-out infinite alternate; }
+        @keyframes sway { from { transform: skewX(-4deg); opacity: .8 } to { transform: skewX(4deg); opacity: 1 } }
+        .grid-fade { background-image: linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px); background-size: 56px 56px; -webkit-mask-image: radial-gradient(70% 60% at 50% 40%, #000, transparent); mask-image: radial-gradient(70% 60% at 50% 40%, #000, transparent); }
+        @media (prefers-reduced-motion: reduce) { .marquee, .marquee-rev, .stage-beams { animation: none; } }
         @media print {
             .no-print { display: none !important; }
             body { background: #fff !important; }
@@ -76,9 +93,10 @@
 @endphp
 <div class="flex min-h-screen">
     <aside :class="side ? 'translate-x-0' : '-translate-x-full'" class="fixed lg:sticky top-0 z-40 h-screen w-64 bg-ink text-white px-4 py-5 flex flex-col transition lg:translate-x-0 overflow-hidden">
-        <div class="pointer-events-none absolute -left-32 -bottom-40 w-96 h-96 rounded-full bg-[radial-gradient(circle,rgba(124,92,255,.35),transparent_65%)]"></div>
+        <div class="pointer-events-none absolute -left-32 -bottom-40 w-96 h-96 rounded-full bg-[radial-gradient(circle,rgba(124,92,255,.4),transparent_65%)]"></div>
+        <div class="pointer-events-none absolute -right-40 -top-32 w-80 h-80 rounded-full bg-[radial-gradient(circle,rgba(255,61,139,.22),transparent_65%)]"></div>
         <a href="{{ route('admin.dashboard') }}" class="relative flex items-center gap-3 px-2">
-            <span class="grid place-items-center w-9 h-9 rounded-xl bg-brand"><i data-lucide="audio-lines" class="w-4 h-4"></i></span>
+            <span class="grid place-items-center w-9 h-9 rounded-xl grad"><i data-lucide="audio-lines" class="w-4 h-4"></i></span>
             <span class="leading-tight"><span class="block font-extrabold">{{ setting('site_name', 'CJ Entertainment') }}</span><span class="block text-[11px] text-white/50">Admin panel</span></span>
         </a>
         <nav class="relative mt-2 flex-1 overflow-y-auto scrollbar-none">
@@ -90,7 +108,7 @@
                     <div class="text-[10.5px] tracking-[.12em] uppercase font-bold text-white/35 mt-5 mb-1.5 px-3">{{ $grp }}</div>
                 @endif
                 @php $on = request()->routeIs($pattern); @endphp
-                <a href="{{ route($route) }}" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] mb-0.5 transition {{ $on ? 'bg-brand text-white font-semibold shadow-[0_10px_24px_-10px_rgba(124,92,255,.8)]' : 'text-white/70 hover:bg-white/10 hover:text-white' }}">
+                <a href="{{ route($route) }}" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] mb-0.5 transition {{ $on ? 'grad text-white font-semibold shadow-[0_10px_24px_-10px_rgba(177,75,255,.9)]' : 'text-white/70 hover:bg-white/10 hover:text-white' }}">
                     <i data-lucide="{{ $icon }}" class="w-4 h-4"></i> {{ $label }}
                     @if ($route === 'admin.bookings.index' && $pendingBookings)
                         <span class="ml-auto text-[10.5px] font-bold px-2 py-0.5 rounded-full {{ $on ? 'bg-white/25' : 'bg-[#ff4d6d]' }}">{{ $pendingBookings }} baru</span>
@@ -99,7 +117,7 @@
             @endforeach
         </nav>
         <div class="relative mt-4 flex items-center gap-3 p-3 rounded-2xl bg-white/5 border border-white/10">
-            <span class="grid place-items-center w-9 h-9 rounded-full bg-gradient-to-br from-brand-light to-brand text-[12px] font-bold shrink-0">{{ strtoupper(mb_substr(auth()->user()->name, 0, 2)) }}</span>
+            <span class="grid place-items-center w-9 h-9 rounded-full grad text-[12px] font-bold shrink-0">{{ strtoupper(mb_substr(auth()->user()->name, 0, 2)) }}</span>
             <div class="min-w-0 leading-tight">
                 <div class="text-[13px] font-semibold truncate">{{ auth()->user()->name }}</div>
                 <div class="text-[11px] text-white/50">{{ auth()->user()->roleLabel() }}</div>
@@ -152,7 +170,7 @@
 
             <nav class="hidden md:flex items-center gap-1 mx-auto">
                 @foreach ($nav as [$label, $url, $active])
-                    <a href="{{ $url }}" class="px-4 py-2 rounded-full text-[13px] font-semibold transition {{ $active ? ($heroNav ? 'bg-white/15 text-white' : 'bg-brand text-white') : ($heroNav ? 'text-white/75 hover:text-white hover:bg-white/10' : 'text-ink/80 hover:bg-soft') }}">{{ $label }}</a>
+                    <a href="{{ $url }}" class="px-4 py-2 rounded-full text-[13px] font-semibold transition {{ $active ? ($heroNav ? 'bg-white/15 text-white' : 'grad text-white') : ($heroNav ? 'text-white/75 hover:text-white hover:bg-white/10' : 'text-ink/80 hover:bg-soft') }}">{{ $label }}</a>
                 @endforeach
             </nav>
 
@@ -170,7 +188,7 @@
                 </a>
 
                 <div class="relative" @click.outside="menu = false">
-                    <button @click="menu = !menu" class="grid place-items-center w-10 h-10 rounded-full bg-brand text-white" title="Akun">
+                    <button @click="menu = !menu" class="grid place-items-center w-10 h-10 rounded-full grad text-white" title="Akun">
                         <i data-lucide="user" class="w-4 h-4"></i>
                     </button>
                     <div x-cloak x-show="menu" x-transition class="absolute right-0 mt-2 w-56 bg-white text-ink border border-line rounded-xl shadow-lg p-2 text-sm">
@@ -245,8 +263,9 @@
     </main>
 
     {{-- ===== FOOTER ===== --}}
-    <footer class="bg-ink text-white {{ $heroNav ? '' : 'mt-20' }} no-print">
-        <div class="max-w-[1240px] mx-auto px-4 sm:px-6 pt-14 pb-8">
+    <footer class="relative overflow-hidden bg-ink text-white {{ $heroNav ? '' : 'mt-20' }} no-print">
+        <div class="pointer-events-none absolute inset-0 stage-glow opacity-60"></div>
+        <div class="relative max-w-[1240px] mx-auto px-4 sm:px-6 pt-14 pb-8">
             <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
                 <div>
                     @include('partials.ui', ['ui' => 'logo'])

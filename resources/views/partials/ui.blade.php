@@ -5,7 +5,7 @@
         @if (setting('logo'))
             <img src="{{ media_url(setting('logo')) }}" alt="{{ setting('site_name', 'CJ Entertainment') }}" class="h-7 w-auto">
         @else
-            <span class="grid place-items-center w-9 h-9 rounded-xl bg-brand text-white"><i data-lucide="audio-lines" class="w-4 h-4"></i></span>
+            <span class="grid place-items-center w-9 h-9 rounded-xl grad text-white"><i data-lucide="audio-lines" class="w-4 h-4"></i></span>
         @endif
         <span class="font-extrabold tracking-tight text-[18px]">{{ setting('site_name', 'CJ Entertainment') }}</span>
     </a>
@@ -51,7 +51,7 @@
                     <div class="text-[10px] text-muted">/{{ $product->unit }}</div>
                 </div>
                 <form action="{{ route('cart.product', $product) }}" method="POST">@csrf
-                    <button class="grid place-items-center w-9 h-9 rounded-full bg-brand text-white hover:bg-brand-dark transition" title="Tambah ke keranjang">
+                    <button class="grid place-items-center w-9 h-9 rounded-full grad grad-hover text-white" title="Tambah ke keranjang">
                         <i data-lucide="plus" class="w-4 h-4"></i>
                     </button>
                 </form>
@@ -81,7 +81,7 @@
                         <div class="text-[10px] text-muted">/{{ $package->unit }}</div>
                     </div>
                     <form action="{{ route('cart.package', $package) }}" method="POST">@csrf
-                        <button class="grid place-items-center w-9 h-9 rounded-full bg-brand text-white hover:bg-brand-dark transition"><i data-lucide="plus" class="w-4 h-4"></i></button>
+                        <button class="grid place-items-center w-9 h-9 rounded-full grad grad-hover text-white"><i data-lucide="plus" class="w-4 h-4"></i></button>
                     </form>
                 </div>
             </div>
@@ -113,7 +113,7 @@
                     <div class="flex items-center gap-2">
                         <a href="{{ route('packages.show', $package->slug) }}" class="text-[12px] font-semibold hover:underline">Details</a>
                         <form action="{{ route('cart.package', $package) }}" method="POST">@csrf
-                            <button class="grid place-items-center w-9 h-9 rounded-full bg-brand text-white hover:bg-brand-dark transition" @disabled(($package->available ?? 1) < 1)><i data-lucide="plus" class="w-4 h-4"></i></button>
+                            <button class="grid place-items-center w-9 h-9 rounded-full grad grad-hover text-white" @disabled(($package->available ?? 1) < 1)><i data-lucide="plus" class="w-4 h-4"></i></button>
                         </form>
                     </div>
                 </div>
