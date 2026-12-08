@@ -13,15 +13,16 @@
     @endif
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com/3.4.16"></script>
     <script>
         tailwind.config = {
             theme: {
                 extend: {
-                    fontFamily: { sans: ['Manrope', 'ui-sans-serif', 'system-ui', 'sans-serif'] },
+                    fontFamily: { sans: ['Plus Jakarta Sans', 'ui-sans-serif', 'system-ui', 'sans-serif'] },
                     colors: {
-                        ink: '#0b0b0c',
+                        ink: '#0c0f0e',
+                        brand: { DEFAULT: '#7C5CFF', light: '#A68FFF', soft: '#EFEBFF', dark: '#5B3FE0' },
                         muted: '#6b6f76',
                         line: '#e8e9ec',
                         soft: '#f4f5f7',
@@ -39,6 +40,12 @@
         .eyebrow { font-size: 10px; letter-spacing: .14em; font-weight: 700; text-transform: uppercase; }
         .scrollbar-none::-webkit-scrollbar { display: none; }
         .scrollbar-none { scrollbar-width: none; }
+        .hl { position: relative; white-space: nowrap; color: #A68FFF; }
+        .hl::after { content: ""; position: absolute; left: -1%; right: -3%; bottom: -.02em; height: .2em; background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 20' preserveAspectRatio='none'><path d='M2 14 C 50 4, 120 4, 198 9' stroke='%237C5CFF' stroke-width='5' fill='none' stroke-linecap='round'/></svg>") center/100% 100% no-repeat; }
+        @keyframes marquee { from { transform: translateX(0) } to { transform: translateX(-50%) } }
+        .marquee { animation: marquee 40s linear infinite; }
+        .marquee-rev { animation: marquee 50s linear infinite reverse; }
+        @media (prefers-reduced-motion: reduce) { .marquee, .marquee-rev { animation: none; } }
         @media print {
             .no-print { display: none !important; }
             body { background: #fff !important; }
@@ -46,53 +53,74 @@
     </style>
 </head>
 @if ($isAdmin)
-<body class="bg-soft text-ink font-sans antialiased" x-data="{ side: false }">
+<body class="bg-[#f3f3f7] text-ink font-sans antialiased" x-data="{ side: false }">
 @php
     $menu = [
-        // [label, route, ikon, pola aktif, izin yang dibutuhkan]
-        ['Dashboard', 'admin.dashboard', 'layout-dashboard', 'admin.dashboard', 'admin.access'],
-        ['Booking', 'admin.bookings.index', 'calendar-check', 'admin.bookings.*', 'bookings.view'],
-        ['Rekap Uang Masuk', 'admin.cash-receipts.index', 'wallet', 'admin.cash-receipts.*', 'finance.manage'],
-        ['Feedback', 'admin.feedback.index', 'message-square', 'admin.feedback.*', 'bookings.view'],
-        ['Produk & Talent', 'admin.products.index', 'speaker', 'admin.products.*', 'catalog.manage'],
-        ['Kategori Produk', 'admin.categories.index', 'folder', 'admin.categories.*', 'catalog.manage'],
-        ['Paket Event', 'admin.packages.index', 'package', 'admin.packages.*', 'catalog.manage'],
-        ['Kategori Paket', 'admin.package-categories.index', 'tags', 'admin.package-categories.*', 'catalog.manage'],
-        ['Banner Beranda', 'admin.hero-slides.index', 'image', 'admin.hero-slides.*', 'catalog.manage'],
-        ['Pengguna', 'admin.users.index', 'users', 'admin.users.*', 'users.manage'],
-        ['Audit Log', 'admin.activity-logs.index', 'history', 'admin.activity-logs.*', 'audit.view'],
-        ['Backup & Restore', 'admin.backups.index', 'database-backup', 'admin.backups.*', 'backup.manage'],
-        ['Pengaturan', 'admin.settings', 'settings', 'admin.settings', 'settings.manage'],
+        // [grup, label, route, ikon, pola aktif, izin yang dibutuhkan]
+        ['Operasional', 'Dashboard', 'admin.dashboard', 'layout-dashboard', 'admin.dashboard', 'admin.access'],
+        ['Operasional', 'Booking', 'admin.bookings.index', 'calendar-check', 'admin.bookings.*', 'bookings.view'],
+        ['Operasional', 'Rekap Uang Masuk', 'admin.cash-receipts.index', 'wallet', 'admin.cash-receipts.*', 'finance.manage'],
+        ['Operasional', 'Feedback', 'admin.feedback.index', 'message-square', 'admin.feedback.*', 'bookings.view'],
+        ['Katalog', 'Produk & Talent', 'admin.products.index', 'speaker', 'admin.products.*', 'catalog.manage'],
+        ['Katalog', 'Kategori Produk', 'admin.categories.index', 'folder', 'admin.categories.*', 'catalog.manage'],
+        ['Katalog', 'Paket Event', 'admin.packages.index', 'package', 'admin.packages.*', 'catalog.manage'],
+        ['Katalog', 'Kategori Paket', 'admin.package-categories.index', 'tags', 'admin.package-categories.*', 'catalog.manage'],
+        ['Katalog', 'Banner Beranda', 'admin.hero-slides.index', 'image', 'admin.hero-slides.*', 'catalog.manage'],
+        ['Sistem', 'Pengguna', 'admin.users.index', 'users', 'admin.users.*', 'users.manage'],
+        ['Sistem', 'Audit Log', 'admin.activity-logs.index', 'history', 'admin.activity-logs.*', 'audit.view'],
+        ['Sistem', 'Backup & Restore', 'admin.backups.index', 'database-backup', 'admin.backups.*', 'backup.manage'],
+        ['Sistem', 'Pengaturan', 'admin.settings', 'settings', 'admin.settings', 'settings.manage'],
     ];
+    // Badge jumlah booking yang masih menunggu konfirmasi.
+    $pendingBookings = auth()->user()->can('bookings.view') ? \App\Models\Booking::where('status', 'pending')->count() : 0;
 @endphp
 <div class="flex min-h-screen">
-    <aside :class="side ? 'translate-x-0' : '-translate-x-full'" class="fixed lg:sticky top-0 z-40 h-screen w-60 bg-ink text-white p-4 flex flex-col transition lg:translate-x-0">
-        <div class="flex items-center gap-2 px-2 py-2">
-            <span class="grid place-items-center w-7 h-7 rounded-md bg-white text-ink"><i data-lucide="audio-lines" class="w-4 h-4"></i></span>
-            <span class="font-extrabold">{{ setting('site_name', 'CJ Entertainment') }} <span class="font-normal text-white/50 text-sm">Admin</span></span>
-        </div>
-        <nav class="mt-6 space-y-0.5 flex-1">
-            @foreach ($menu as [$label, $route, $icon, $pattern, $permission])
+    <aside :class="side ? 'translate-x-0' : '-translate-x-full'" class="fixed lg:sticky top-0 z-40 h-screen w-64 bg-ink text-white px-4 py-5 flex flex-col transition lg:translate-x-0 overflow-hidden">
+        <div class="pointer-events-none absolute -left-32 -bottom-40 w-96 h-96 rounded-full bg-[radial-gradient(circle,rgba(124,92,255,.35),transparent_65%)]"></div>
+        <a href="{{ route('admin.dashboard') }}" class="relative flex items-center gap-3 px-2">
+            <span class="grid place-items-center w-9 h-9 rounded-xl bg-brand"><i data-lucide="audio-lines" class="w-4 h-4"></i></span>
+            <span class="leading-tight"><span class="block font-extrabold">{{ setting('site_name', 'CJ Entertainment') }}</span><span class="block text-[11px] text-white/50">Admin panel</span></span>
+        </a>
+        <nav class="relative mt-2 flex-1 overflow-y-auto scrollbar-none">
+            @php $group = null; @endphp
+            @foreach ($menu as [$grp, $label, $route, $icon, $pattern, $permission])
                 @continue(! auth()->user()->can($permission))
-                <a href="{{ route($route) }}" class="flex items-center gap-3 px-3 py-2 rounded-lg text-[13px] {{ request()->routeIs($pattern) ? 'bg-white text-ink font-semibold' : 'text-white/75 hover:bg-white/10' }}">
+                @if ($grp !== $group)
+                    @php $group = $grp; @endphp
+                    <div class="text-[10.5px] tracking-[.12em] uppercase font-bold text-white/35 mt-5 mb-1.5 px-3">{{ $grp }}</div>
+                @endif
+                @php $on = request()->routeIs($pattern); @endphp
+                <a href="{{ route($route) }}" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] mb-0.5 transition {{ $on ? 'bg-brand text-white font-semibold shadow-[0_10px_24px_-10px_rgba(124,92,255,.8)]' : 'text-white/70 hover:bg-white/10 hover:text-white' }}">
                     <i data-lucide="{{ $icon }}" class="w-4 h-4"></i> {{ $label }}
+                    @if ($route === 'admin.bookings.index' && $pendingBookings)
+                        <span class="ml-auto text-[10.5px] font-bold px-2 py-0.5 rounded-full {{ $on ? 'bg-white/25' : 'bg-[#ff4d6d]' }}">{{ $pendingBookings }} baru</span>
+                    @endif
                 </a>
             @endforeach
         </nav>
-        <a href="{{ route('home') }}" target="_blank" class="flex items-center gap-3 px-3 py-2 rounded-lg text-[13px] text-white/75 hover:bg-white/10"><i data-lucide="external-link" class="w-4 h-4"></i> Lihat website</a>
-        <form action="{{ route('logout') }}" method="POST">@csrf
-            <button class="w-full flex items-center gap-3 px-3 py-2 rounded-lg text-[13px] text-white/75 hover:bg-white/10"><i data-lucide="log-out" class="w-4 h-4"></i> Logout</button>
-        </form>
+        <div class="relative mt-4 flex items-center gap-3 p-3 rounded-2xl bg-white/5 border border-white/10">
+            <span class="grid place-items-center w-9 h-9 rounded-full bg-gradient-to-br from-brand-light to-brand text-[12px] font-bold shrink-0">{{ strtoupper(mb_substr(auth()->user()->name, 0, 2)) }}</span>
+            <div class="min-w-0 leading-tight">
+                <div class="text-[13px] font-semibold truncate">{{ auth()->user()->name }}</div>
+                <div class="text-[11px] text-white/50">{{ auth()->user()->roleLabel() }}</div>
+            </div>
+            <a href="{{ route('admin.password.edit') }}" class="ml-auto text-white/60 hover:text-white" title="Ganti password"><i data-lucide="key-round" class="w-4 h-4"></i></a>
+            <form action="{{ route('logout') }}" method="POST">@csrf
+                <button class="text-white/60 hover:text-white" title="Logout"><i data-lucide="log-out" class="w-4 h-4"></i></button>
+            </form>
+        </div>
     </aside>
     <div x-show="side" @click="side = false" class="fixed inset-0 bg-black/40 z-30 lg:hidden" x-cloak></div>
 
     <div class="flex-1 min-w-0">
-        <header class="bg-white border-b border-line h-14 px-4 sm:px-6 flex items-center gap-3 sticky top-0 z-20">
-            <button class="lg:hidden" @click="side = true"><i data-lucide="menu" class="w-5 h-5"></i></button>
-            <h1 class="font-semibold">@yield('title', 'Dashboard')</h1>
-            <span class="ml-auto text-[12px] text-muted">{{ auth()->user()->name }} <span class="ml-1 px-2 py-0.5 rounded-full bg-soft text-ink font-semibold">{{ auth()->user()->roleLabel() }}</span> <a href="{{ route('admin.password.edit') }}" class="ml-2 inline-flex items-center gap-1 hover:text-ink" title="Ganti password"><i data-lucide="key-round" class="w-3.5 h-3.5"></i></a></span>
+        <header class="bg-soft/80 backdrop-blur h-16 px-4 sm:px-8 flex items-center gap-3 sticky top-0 z-20">
+            <button class="lg:hidden grid place-items-center w-10 h-10 rounded-xl bg-white border border-line" @click="side = true"><i data-lucide="menu" class="w-5 h-5"></i></button>
+            @unless (request()->routeIs('admin.dashboard'))<h1 class="text-[17px] font-bold tracking-tight">@yield('title', 'Dashboard')</h1>@endunless
+            <div class="ml-auto flex items-center gap-2">
+                <a href="{{ route('home') }}" target="_blank" class="h-10 px-4 rounded-xl bg-white border border-line text-[13px] font-semibold flex items-center gap-2"><i data-lucide="external-link" class="w-4 h-4"></i><span class="hidden sm:inline">Lihat website</span></a>
+            </div>
         </header>
-        <main class="p-4 sm:p-6">
+        <main class="px-4 sm:px-8 pb-8 pt-2">
             @if (session('success'))
                 <div class="bg-emerald-50 text-emerald-800 border border-emerald-200 rounded-xl px-4 py-3 text-sm mb-4">{{ session('success') }}</div>
             @endif
@@ -115,35 +143,37 @@
             ['Packages', route('packages'), request()->routeIs('packages*')],
             ['My Bookings', route('bookings.index'), request()->routeIs('bookings.*')],
         ];
+        // Beranda memakai header transparan di atas hero gelap.
+        $heroNav = request()->routeIs('home');
     @endphp
-    <header class="sticky top-0 z-40 bg-white/90 backdrop-blur border-b border-line no-print" x-data="{ open: false, menu: false }">
-        <div class="max-w-[1180px] mx-auto px-4 sm:px-6 h-16 flex items-center gap-6">
+    <header class="{{ $heroNav ? 'absolute inset-x-0 top-0 text-white' : 'sticky top-0 bg-white/90 backdrop-blur border-b border-line' }} z-40 no-print" x-data="{ open: false, menu: false }">
+        <div class="max-w-[1240px] mx-auto px-4 sm:px-6 {{ $heroNav ? 'h-20' : 'h-16' }} flex items-center gap-6">
             @include('partials.ui', ['ui' => 'logo'])
 
             <nav class="hidden md:flex items-center gap-1 mx-auto">
                 @foreach ($nav as [$label, $url, $active])
-                    <a href="{{ $url }}" class="px-4 py-1.5 rounded-full text-[13px] font-semibold transition {{ $active ? 'bg-ink text-white' : 'text-ink/80 hover:bg-soft' }}">{{ $label }}</a>
+                    <a href="{{ $url }}" class="px-4 py-2 rounded-full text-[13px] font-semibold transition {{ $active ? ($heroNav ? 'bg-white/15 text-white' : 'bg-brand text-white') : ($heroNav ? 'text-white/75 hover:text-white hover:bg-white/10' : 'text-ink/80 hover:bg-soft') }}">{{ $label }}</a>
                 @endforeach
             </nav>
 
             <div class="flex items-center gap-3 ml-auto md:ml-0">
-                <form action="{{ route('products') }}" method="GET" class="hidden lg:flex items-center gap-2 bg-soft rounded-full px-3.5 h-9 w-56">
-                    <i data-lucide="search" class="w-4 h-4 text-muted"></i>
-                    <input name="q" value="{{ request('q') }}" placeholder="Search gear, audio, stages..." class="bg-transparent text-[12px] outline-none w-full placeholder:text-muted">
+                <form action="{{ route('products') }}" method="GET" class="hidden lg:flex items-center gap-2 {{ $heroNav ? 'bg-white/10 border border-white/20' : 'bg-soft' }} rounded-full px-3.5 h-10 w-56">
+                    <i data-lucide="search" class="w-4 h-4 {{ $heroNav ? 'text-white/70' : 'text-muted' }}"></i>
+                    <input name="q" value="{{ request('q') }}" placeholder="Cari sound, lighting, talent…" class="bg-transparent text-[12px] outline-none w-full {{ $heroNav ? 'placeholder:text-white/60' : 'placeholder:text-muted' }}">
                 </form>
 
-                <a href="{{ route('cart.index') }}" class="relative grid place-items-center w-9 h-9 rounded-full hover:bg-soft" title="Keranjang">
+                <a href="{{ route('cart.index') }}" class="relative grid place-items-center w-10 h-10 rounded-full {{ $heroNav ? 'bg-white/10 border border-white/20 hover:bg-white/20' : 'hover:bg-soft' }}" title="Keranjang">
                     <i data-lucide="shopping-bag" class="w-[18px] h-[18px]"></i>
                     @if ($cartCount ?? 0)
-                        <span class="absolute -top-0.5 -right-0.5 min-w-[17px] h-[17px] px-1 rounded-full bg-ink text-white text-[10px] font-bold grid place-items-center">{{ $cartCount }}</span>
+                        <span class="absolute -top-0.5 -right-0.5 min-w-[17px] h-[17px] px-1 rounded-full bg-brand text-white text-[10px] font-bold grid place-items-center">{{ $cartCount }}</span>
                     @endif
                 </a>
 
                 <div class="relative" @click.outside="menu = false">
-                    <button @click="menu = !menu" class="grid place-items-center w-9 h-9 rounded-full bg-ink text-white" title="Akun">
+                    <button @click="menu = !menu" class="grid place-items-center w-10 h-10 rounded-full bg-brand text-white" title="Akun">
                         <i data-lucide="user" class="w-4 h-4"></i>
                     </button>
-                    <div x-cloak x-show="menu" x-transition class="absolute right-0 mt-2 w-56 bg-white border border-line rounded-xl shadow-lg p-2 text-sm">
+                    <div x-cloak x-show="menu" x-transition class="absolute right-0 mt-2 w-56 bg-white text-ink border border-line rounded-xl shadow-lg p-2 text-sm">
                         @auth
                             <div class="px-3 py-2 border-b border-line mb-1">
                                 <div class="font-bold">{{ auth()->user()->name }}</div>
@@ -164,16 +194,16 @@
                     </div>
                 </div>
 
-                <button class="md:hidden grid place-items-center w-9 h-9 rounded-full hover:bg-soft" @click="open = !open"><i data-lucide="menu" class="w-5 h-5"></i></button>
+                <button class="md:hidden grid place-items-center w-10 h-10 rounded-full {{ $heroNav ? 'bg-white/10' : 'hover:bg-soft' }}" @click="open = !open"><i data-lucide="menu" class="w-5 h-5"></i></button>
             </div>
         </div>
-        <nav x-cloak x-show="open" class="md:hidden border-t border-line px-4 py-3 space-y-1">
+        <nav x-cloak x-show="open" class="md:hidden border-t border-line bg-white text-ink px-4 py-3 space-y-1">
             <form action="{{ route('products') }}" method="GET" class="flex items-center gap-2 bg-soft rounded-full px-3.5 h-10 mb-2">
                 <i data-lucide="search" class="w-4 h-4 text-muted"></i>
                 <input name="q" placeholder="Search gear, audio, stages..." class="bg-transparent text-sm outline-none w-full">
             </form>
             @foreach ($nav as [$label, $url, $active])
-                <a href="{{ $url }}" class="block px-4 py-2 rounded-lg text-sm font-semibold {{ $active ? 'bg-ink text-white' : 'hover:bg-soft' }}">{{ $label }}</a>
+                <a href="{{ $url }}" class="block px-4 py-2 rounded-lg text-sm font-semibold {{ $active ? 'bg-brand text-white' : 'hover:bg-soft' }}">{{ $label }}</a>
             @endforeach
         </nav>
     </header>
@@ -215,25 +245,25 @@
     </main>
 
     {{-- ===== FOOTER ===== --}}
-    <footer class="bg-soft/80 border-t border-line mt-20 no-print">
-        <div class="max-w-[1180px] mx-auto px-4 sm:px-6 pt-14 pb-8">
+    <footer class="bg-ink text-white {{ $heroNav ? '' : 'mt-20' }} no-print">
+        <div class="max-w-[1240px] mx-auto px-4 sm:px-6 pt-14 pb-8">
             <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
                 <div>
                     @include('partials.ui', ['ui' => 'logo'])
-                    <p class="text-[12px] text-muted leading-relaxed mt-3 max-w-[240px]">{{ setting('tagline', 'Industrial-grade event hardware, live stage production, and premier entertainment bookings on single frictionless rails.') }}</p>
+                    <p class="text-[12px] text-white/55 leading-relaxed mt-3 max-w-[240px]">{{ setting('tagline', 'Industrial-grade event hardware, live stage production, and premier entertainment bookings on single frictionless rails.') }}</p>
                 </div>
                 <div>
-                    <div class="eyebrow mb-3">Catalog</div>
-                    <ul class="space-y-1.5 text-[12px] text-muted">
+                    <div class="eyebrow text-white/40 mb-3">Catalog</div>
+                    <ul class="space-y-1.5 text-[12px] text-white/55">
                         @foreach ($footerCategories as $c)
-                            <li><a href="{{ route('products', ['category' => $c->slug]) }}" class="hover:text-ink">{{ $c->name }}</a></li>
+                            <li><a href="{{ route('products', ['category' => $c->slug]) }}" class="hover:text-white">{{ $c->name }}</a></li>
                         @endforeach
-                        <li><a href="{{ route('packages') }}" class="hover:text-ink">Event Packages</a></li>
+                        <li><a href="{{ route('packages') }}" class="hover:text-white">Event Packages</a></li>
                     </ul>
                 </div>
                 <div>
-                    <div class="eyebrow mb-3">Operations</div>
-                    <ul class="space-y-1.5 text-[12px] text-muted">
+                    <div class="eyebrow text-white/40 mb-3">Operations</div>
+                    <ul class="space-y-1.5 text-[12px] text-white/55">
                         <li>Rental Policy &amp; Logistics</li>
                         <li>On-site Engineers</li>
                         <li>Equipment Insurance</li>
@@ -241,15 +271,15 @@
                     </ul>
                 </div>
                 <div>
-                    <div class="eyebrow mb-3">Direct Support</div>
+                    <div class="eyebrow text-white/40 mb-3">Direct Support</div>
                     <ul class="space-y-1.5 text-[12px]">
-                        <li class="text-muted">{{ setting('support_region', 'Bandung, Jawa Barat') }}</li>
+                        <li class="text-white/55">{{ setting('support_region', 'Bandung, Jawa Barat') }}</li>
                         <li><a href="mailto:{{ setting('support_email', 'ops@google.com') }}" class="font-semibold">{{ setting('support_email', 'ops@google.com') }}</a></li>
                         <li class="font-semibold">{{ setting('support_phone', '+62 (21) 5092-8812') }}</li>
                     </ul>
                 </div>
             </div>
-            <div class="flex flex-wrap justify-between gap-4 text-[11px] text-muted mt-14">
+            <div class="flex flex-wrap justify-between gap-4 text-[11px] text-white/55 mt-14">
                 <span>© {{ date('Y') }} {{ setting('company_name', 'PT CJ Entertainment') }} All rights reserved.</span>
                 <div class="flex gap-5"><span>Terms of Rental</span><span>Privacy Statement</span><span>Safety Certifications</span></div>
             </div>

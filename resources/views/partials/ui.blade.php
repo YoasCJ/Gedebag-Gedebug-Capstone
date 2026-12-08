@@ -5,9 +5,9 @@
         @if (setting('logo'))
             <img src="{{ media_url(setting('logo')) }}" alt="{{ setting('site_name', 'CJ Entertainment') }}" class="h-7 w-auto">
         @else
-            <span class="grid place-items-center w-7 h-7 rounded-md bg-ink text-white"><i data-lucide="audio-lines" class="w-4 h-4"></i></span>
+            <span class="grid place-items-center w-9 h-9 rounded-xl bg-brand text-white"><i data-lucide="audio-lines" class="w-4 h-4"></i></span>
         @endif
-        <span class="font-extrabold tracking-tight text-[17px]">{{ setting('site_name', 'CJ Entertainment') }}</span>
+        <span class="font-extrabold tracking-tight text-[18px]">{{ setting('site_name', 'CJ Entertainment') }}</span>
     </a>
     @break
 
@@ -32,7 +32,7 @@
 
 @case('product'){{-- Kartu produk / talent. Variabel: $product --}}
     @php($isPhoto = $product->category?->card_style === 'photo')
-    <div class="group bg-white border border-line rounded-xl p-2.5 shadow-card flex flex-col">
+    <div class="group bg-white border border-line rounded-2xl p-2.5 shadow-card flex flex-col">
         <div class="relative aspect-[4/3] rounded-lg overflow-hidden {{ $isPhoto ? 'bg-ink' : 'bg-soft' }}">
             <img src="{{ $product->image_url }}" alt="{{ $product->name }}" loading="lazy"
                  class="w-full h-full {{ $isPhoto ? 'object-cover' : 'object-contain p-3 mix-blend-multiply' }} group-hover:scale-[1.03] transition duration-500">
@@ -44,14 +44,14 @@
         <div class="px-1.5 pt-3 pb-1 flex-1 flex flex-col">
             <h3 class="text-[13px] font-semibold leading-tight">{{ $product->name }}</h3>
             <p class="text-[11px] text-muted mt-0.5 line-clamp-1">{{ $product->subtitle }}</p>
-            <a href="{{ route('products.availability', $product) }}" class="inline-block mt-1 text-[11px] font-semibold underline">Cek jadwal</a>
+            <a href="{{ route('products.availability', $product) }}" class="inline-flex items-center gap-1 mt-1.5 text-[11px] font-semibold text-brand hover:underline"><i data-lucide="calendar-days" class="w-3 h-3"></i> Cek jadwal</a>
             <div class="flex items-end justify-between mt-auto pt-3">
                 <div>
                     <div class="text-[14px] font-bold">{{ rupiah($product->price) }}</div>
                     <div class="text-[10px] text-muted">/{{ $product->unit }}</div>
                 </div>
                 <form action="{{ route('cart.product', $product) }}" method="POST">@csrf
-                    <button class="grid place-items-center w-8 h-8 rounded-full bg-ink text-white hover:scale-105 transition" title="Tambah ke keranjang">
+                    <button class="grid place-items-center w-9 h-9 rounded-full bg-brand text-white hover:bg-brand-dark transition" title="Tambah ke keranjang">
                         <i data-lucide="plus" class="w-4 h-4"></i>
                     </button>
                 </form>
@@ -64,7 +64,7 @@
     @php($variant = $variant ?? 'full')
     @php($saved = in_array('package-'.$package->id, $wishKeys ?? []))
     @if ($variant === 'compact')
-        <div class="group bg-white border border-line rounded-xl p-2.5 shadow-card flex flex-col">
+        <div class="group bg-white border border-line rounded-2xl p-2.5 shadow-card flex flex-col">
             <a href="{{ route('packages.show', $package->slug) }}" class="relative block aspect-[4/3] rounded-lg overflow-hidden bg-ink">
                 <img src="{{ $package->image_url }}" alt="{{ $package->name }}" loading="lazy" class="w-full h-full object-cover group-hover:scale-[1.03] transition duration-500">
                 <button type="button" onclick="event.preventDefault(); toggleWish(this, '{{ route('wishlist.toggle', ['package', $package->id]) }}')"
@@ -81,7 +81,7 @@
                         <div class="text-[10px] text-muted">/{{ $package->unit }}</div>
                     </div>
                     <form action="{{ route('cart.package', $package) }}" method="POST">@csrf
-                        <button class="grid place-items-center w-8 h-8 rounded-full bg-ink text-white hover:scale-105 transition"><i data-lucide="plus" class="w-4 h-4"></i></button>
+                        <button class="grid place-items-center w-9 h-9 rounded-full bg-brand text-white hover:bg-brand-dark transition"><i data-lucide="plus" class="w-4 h-4"></i></button>
                     </form>
                 </div>
             </div>
@@ -113,7 +113,7 @@
                     <div class="flex items-center gap-2">
                         <a href="{{ route('packages.show', $package->slug) }}" class="text-[12px] font-semibold hover:underline">Details</a>
                         <form action="{{ route('cart.package', $package) }}" method="POST">@csrf
-                            <button class="grid place-items-center w-9 h-9 rounded-full bg-ink text-white hover:scale-105 transition" @disabled(($package->available ?? 1) < 1)><i data-lucide="plus" class="w-4 h-4"></i></button>
+                            <button class="grid place-items-center w-9 h-9 rounded-full bg-brand text-white hover:bg-brand-dark transition" @disabled(($package->available ?? 1) < 1)><i data-lucide="plus" class="w-4 h-4"></i></button>
                         </form>
                     </div>
                 </div>
