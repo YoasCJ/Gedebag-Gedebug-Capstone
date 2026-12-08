@@ -161,16 +161,25 @@
             ['Packages', route('packages'), request()->routeIs('packages*')],
             ['My Bookings', route('bookings.index'), request()->routeIs('bookings.*')],
         ];
-        // Beranda memakai header transparan di atas hero gelap.
-        $heroNav = request()->routeIs('home');
+        // Header transparan di atas hero gelap (saat ini tidak dipakai: beranda memakai header putih).
+        $heroNav = false;
     @endphp
-    <header class="{{ $heroNav ? 'absolute inset-x-0 top-0 text-white' : 'sticky top-0 bg-white/90 backdrop-blur border-b border-line' }} z-40 no-print" x-data="{ open: false, menu: false }">
+    <div class="bg-ink text-white text-[12px] no-print">
+        <div class="max-w-[1240px] mx-auto px-4 sm:px-6 h-9 flex items-center justify-center gap-3 sm:gap-5 overflow-x-auto scrollbar-none whitespace-nowrap">
+            <span class="flex items-center gap-1.5"><i data-lucide="calendar-clock" class="w-3.5 h-3.5 text-brand-light"></i> Jadwal ditahan {{ (int) setting('hold_hours', 48) }} jam setelah checkout</span>
+            <span class="text-white/30">|</span>
+            <span class="flex items-center gap-1.5"><i data-lucide="wallet" class="w-3.5 h-3.5 text-brand-light"></i> DP {{ (int) setting('dp_percent', 30) }}% untuk konfirmasi</span>
+            <span class="hidden sm:inline text-white/30">|</span>
+            <span class="hidden sm:flex items-center gap-1.5"><i data-lucide="map-pin" class="w-3.5 h-3.5 text-brand-light"></i> {{ setting('support_region', 'Bandung, Jawa Barat') }}</span>
+        </div>
+    </div>
+    <header class="{{ $heroNav ? 'absolute inset-x-0 top-0 text-white' : 'sticky top-0 bg-white/95 backdrop-blur border-b border-line' }} z-40 no-print" x-data="{ open: false, menu: false }">
         <div class="max-w-[1240px] mx-auto px-4 sm:px-6 {{ $heroNav ? 'h-20' : 'h-16' }} flex items-center gap-6">
             @include('partials.ui', ['ui' => 'logo'])
 
             <nav class="hidden md:flex items-center gap-1 mx-auto">
                 @foreach ($nav as [$label, $url, $active])
-                    <a href="{{ $url }}" class="px-4 py-2 rounded-full text-[13px] font-semibold transition {{ $active ? ($heroNav ? 'bg-white/15 text-white' : 'grad text-white') : ($heroNav ? 'text-white/75 hover:text-white hover:bg-white/10' : 'text-ink/80 hover:bg-soft') }}">{{ $label }}</a>
+                    <a href="{{ $url }}" class="relative px-4 py-2 text-[13.5px] transition {{ $active ? 'text-ink font-bold' : 'text-ink/65 font-medium hover:text-ink' }}">{{ $label }}@if ($active)<span class="absolute left-4 right-4 -bottom-[14px] h-[2px] rounded-full grad"></span>@endif</a>
                 @endforeach
             </nav>
 
