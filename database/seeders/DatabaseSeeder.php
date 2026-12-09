@@ -43,7 +43,7 @@ class DatabaseSeeder extends Seeder
             'company_address' => "Jl. Ir. H. Juanda No. 128, Dago\nBandung, Jawa Barat 40132, Indonesia",
             'support_email' => 'ops@google.com',
             'support_phone' => '+62 (21) 5092-8812',
-            'whatsapp' => '6282198838172',
+            'whatsapp' => '6282139945557',
             'support_region' => 'Bandung, Jawa Barat',
             'ops_center_name' => 'Bandung Operations Center',
             'ops_center_address' => 'Jl. Dr. Setiabudi No. 128, Bandung',
