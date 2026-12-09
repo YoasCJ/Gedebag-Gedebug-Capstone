@@ -36,4 +36,13 @@ if (! file_exists($database) || filesize($database) === 0) {
     fclose($lock);
 }
 
-require __DIR__.'/../public/index.php';
+// Sama seperti public/index.php. File itu tidak ikut di-deploy (lihat .vercelignore)
+// supaya Vercel tidak menyajikannya sebagai file statis di halaman "/".
+define('LARAVEL_START', microtime(true));
+
+require __DIR__.'/../vendor/autoload.php';
+
+/** @var \Illuminate\Foundation\Application $app */
+$app = require_once __DIR__.'/../bootstrap/app.php';
+
+$app->handleRequest(\Illuminate\Http\Request::capture());

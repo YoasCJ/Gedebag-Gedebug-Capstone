@@ -5,3 +5,5 @@
 /storage/framework/views/*
 /database/*.sqlite*
 .env
+/public/index.php
+/public/.htaccess
