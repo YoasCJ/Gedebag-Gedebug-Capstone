@@ -3,14 +3,14 @@
 
 @section('content')
 <div class="flex flex-wrap items-center gap-3 mb-4">
-    <form method="GET" class="flex items-center gap-2 bg-white border border-line rounded-full px-4 h-10 w-full sm:w-72">
+    <form method="GET" class="flex items-center gap-2 bg-white border border-line rounded-xl px-4 h-11 focus-within:border-brand w-full sm:w-72">
         <i data-lucide="search" class="w-4 h-4 text-muted"></i>
         <input name="q" value="{{ $search }}" placeholder="Cari..." class="text-sm outline-none w-full">
     </form>
-    <a href="{{ route("admin.$route.create") }}" class="ml-auto h-10 px-5 rounded-full bg-ink text-white text-[13px] font-bold flex items-center gap-2"><i data-lucide="plus" class="w-4 h-4"></i> Tambah {{ $singular }}</a>
+    <a href="{{ route("admin.$route.create") }}" class="ml-auto h-10 px-5 rounded-xl grad grad-hover text-white text-[13px] font-bold flex items-center gap-2"><i data-lucide="plus" class="w-4 h-4"></i> Tambah {{ $singular }}</a>
 </div>
 
-<div class="bg-white border border-line rounded-2xl overflow-x-auto">
+<div class="bg-white border border-line rounded-[20px] overflow-x-auto">
     <table class="w-full text-[13px]">
         <thead class="bg-soft/60 text-left text-[11px] uppercase tracking-wider text-muted">
             <tr>
@@ -31,9 +31,9 @@
                         </td>
                     @endforeach
                     <td class="px-4 py-3 text-right whitespace-nowrap">
-                        <a href="{{ route("admin.$route.edit", $item->id) }}" class="inline-flex items-center gap-1 h-8 px-3 rounded-full bg-soft text-[12px] font-semibold"><i data-lucide="pencil" class="w-3.5 h-3.5"></i> Edit</a>
+                        <a href="{{ route("admin.$route.edit", $item->id) }}" class="inline-flex items-center gap-1 h-8 px-3 rounded-xl bg-soft text-[12px] font-semibold"><i data-lucide="pencil" class="w-3.5 h-3.5"></i> Edit</a>
                         <form action="{{ route("admin.$route.destroy", $item->id) }}" method="POST" class="inline" onsubmit="return confirm('Hapus data ini?')">@csrf @method('DELETE')
-                            <button class="inline-flex items-center h-8 px-3 rounded-full text-red-600 hover:bg-red-50 text-[12px]"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+                            <button class="inline-flex items-center h-8 px-3 rounded-xl text-red-600 hover:bg-red-50 text-[12px]"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
                         </form>
                     </td>
                 </tr>

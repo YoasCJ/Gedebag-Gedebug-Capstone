@@ -33,7 +33,7 @@
                 <div class="grid sm:grid-cols-2 gap-4">
                     <div>
                         <label class="text-[12px] font-semibold">Nama Lengkap *</label>
-                        <input name="customer_name" value="{{ old('customer_name', $u?->name) }}" required class="{{ $input }} mt-1" placeholder="Yoas Immanuel">
+                        <input name="customer_name" value="{{ old('customer_name', $u?->name) }}" required class="{{ $input }} mt-1" placeholder="Ales Mahendra">
                     </div>
                     <div>
                         <label class="text-[12px] font-semibold">No. WhatsApp *</label>
@@ -74,7 +74,7 @@
                 <div class="grid sm:grid-cols-2 gap-4">
                     <div>
                         <label class="text-[12px] font-semibold">Nama Venue *</label>
-                        <input name="venue_name" value="{{ old('venue_name') }}" required class="{{ $input }} mt-1" placeholder="Graha Telkom Convention Hall">
+                        <input name="venue_name" value="{{ old('venue_name') }}" required class="{{ $input }} mt-1" placeholder="Graha Sanggabuana Convention Hall">
                     </div>
                     <div>
                         <label class="text-[12px] font-semibold">Area / Ruangan</label>

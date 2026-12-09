@@ -11,7 +11,7 @@
         </div>
     @endif
 
-    <form action="{{ route('admin.password.update') }}" method="POST" class="bg-white border border-line rounded-2xl p-6 space-y-4">
+    <form action="{{ route('admin.password.update') }}" method="POST" class="bg-white border border-line rounded-[20px] p-6 space-y-4">
         @csrf @method('PUT')
         <div>
             <label class="text-[12px] font-semibold">Password saat ini</label>
@@ -26,7 +26,7 @@
             <label class="text-[12px] font-semibold">Ulangi password baru</label>
             <input type="password" name="password_confirmation" required autocomplete="new-password" class="{{ $cls }}">
         </div>
-        <button class="h-11 px-8 rounded-full bg-ink text-white text-[13px] font-bold">Simpan Password</button>
+        <button class="h-11 px-8 rounded-xl grad grad-hover text-white text-[13px] font-bold">Simpan Password</button>
     </form>
 </div>
 @endsection

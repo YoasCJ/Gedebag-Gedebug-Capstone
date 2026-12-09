@@ -12,8 +12,8 @@
 @endphp
 <div class="max-w-3xl">
     <a href="{{ route('admin.bookings.index') }}" class="text-sm text-muted">← Daftar booking</a>
-    <h1 class="text-2xl font-semibold mt-3 mb-4">Booking manual</h1>
-    <form method="POST" action="{{ route('admin.bookings.store') }}" class="bg-white border border-line rounded-2xl p-5 space-y-5">
+    <h1 class="text-[22px] font-extrabold tracking-[-.02em] mt-3 mb-4">Booking manual</h1>
+    <form method="POST" action="{{ route('admin.bookings.store') }}" class="bg-white border border-line rounded-[20px] p-5 space-y-5">
         @csrf
         <div class="grid sm:grid-cols-2 gap-4">
             @foreach ([
@@ -45,7 +45,7 @@
         <label class="block text-sm font-medium">Catatan
             <textarea name="notes" class="w-full rounded-xl border border-line p-3 mt-1">{{ old('notes') }}</textarea>
         </label>
-        <button class="rounded-full bg-ink text-white px-5 py-2 text-sm font-semibold">Simpan & tahan stok</button>
+        <button class="rounded-xl grad grad-hover text-white px-5 py-2 text-sm font-semibold">Simpan & tahan stok</button>
     </form>
 </div>
 <script>

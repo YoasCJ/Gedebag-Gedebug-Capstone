@@ -11,19 +11,19 @@
 
     <div class="ml-auto flex flex-wrap items-center gap-2">
         @if ($configured)
-            <span class="h-9 px-3 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-[12px] font-semibold flex items-center gap-1.5" title="{{ $calendarId }}">
+            <span class="h-9 px-3 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200 text-[12px] font-semibold flex items-center gap-1.5" title="{{ $calendarId }}">
                 <i data-lucide="calendar-check-2" class="w-3.5 h-3.5"></i> Terhubung ke Google Calendar
             </span>
             @can('bookings.manage')
                 <form action="{{ route('admin.bookings.calendar.sync') }}" method="POST">@csrf
-                    <button class="h-9 px-4 rounded-full bg-ink text-white text-[12px] font-semibold flex items-center gap-1.5">
+                    <button class="h-9 px-4 rounded-xl grad grad-hover text-white text-[12px] font-semibold flex items-center gap-1.5">
                         <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i> Sinkronkan sekarang
                         @if ($pendingCount)<span class="ml-1 px-1.5 rounded-full bg-white/20 text-[11px]">{{ $pendingCount }}</span>@endif
                     </button>
                 </form>
             @endcan
         @else
-            <span class="h-9 px-3 rounded-full bg-soft text-muted text-[12px] font-semibold flex items-center gap-1.5">
+            <span class="h-9 px-3 rounded-xl bg-soft text-muted text-[12px] font-semibold flex items-center gap-1.5">
                 <i data-lucide="calendar-x-2" class="w-3.5 h-3.5"></i> Google Calendar belum terhubung
             </span>
         @endif
@@ -40,7 +40,7 @@
 @endif
 
 <div class="grid xl:grid-cols-[1fr_340px] gap-5 items-start">
-    <div class="min-w-0 bg-white border border-line rounded-2xl p-4 sm:p-5">
+    <div class="min-w-0 bg-white border border-line rounded-[20px] p-4 sm:p-5">
         <div id="calendar" class="gie-calendar"></div>
         <div class="flex flex-wrap gap-4 mt-4 pt-4 border-t border-line text-[12px] text-muted">
             @foreach ($statusLabel as $k => $label)
@@ -51,7 +51,7 @@
     </div>
 
     <div class="min-w-0 space-y-5">
-        <div class="bg-white border border-line rounded-2xl">
+        <div class="bg-white border border-line rounded-[20px]">
             <div class="px-5 pt-5 pb-3 flex items-center justify-between">
                 <h2 class="font-semibold">Event mendatang</h2>
                 <span class="text-[11px] text-muted">60 hari ke depan</span>
@@ -61,7 +61,7 @@
                     @php $isToday = $e['start']->isToday() || ($e['source'] === 'booking' && $e['start']->isPast()); @endphp
                     <li>
                         <a href="{{ $e['url'] }}" @if ($e['source'] === 'google') target="_blank" rel="noopener" @endif class="flex gap-3 px-5 py-3 hover:bg-soft/40">
-                            <div class="w-11 shrink-0 text-center rounded-xl py-1.5 {{ $isToday ? 'bg-ink text-white' : 'bg-soft' }}">
+                            <div class="w-11 shrink-0 text-center rounded-xl py-1.5 {{ $isToday ? 'grad text-white' : 'bg-soft' }}">
                                 <div class="text-[10px] uppercase font-semibold leading-none">{{ $e['start']->translatedFormat('M') }}</div>
                                 <div class="text-lg font-bold leading-tight">{{ $e['start']->format('d') }}</div>
                             </div>
@@ -74,7 +74,7 @@
                                     @if ($e['source'] === 'google')
                                         <span class="text-[10px] font-bold uppercase px-1.5 py-0.5 rounded bg-blue-50 text-blue-700">Google Calendar</span>
                                     @else
-                                        <span class="text-[10px] font-bold uppercase px-1.5 py-0.5 rounded {{ $e['status'] === 'confirmed' ? 'bg-ink text-white' : 'bg-soft' }}">{{ $e['status'] }}</span>
+                                        <span class="text-[10px] font-bold uppercase px-1.5 py-0.5 rounded {{ $e['status'] === 'confirmed' ? 'grad text-white' : 'bg-soft' }}">{{ $e['status'] }}</span>
                                         @if ($configured)
                                             @if ($e['sync_error'])
                                                 <span class="text-[10px] text-amber-700 flex items-center gap-0.5" title="{{ $e['sync_error'] }}"><i data-lucide="alert-triangle" class="w-3 h-3"></i> gagal sinkron</span>
@@ -95,7 +95,7 @@
             </ul>
         </div>
 
-        <div class="bg-white border border-line rounded-2xl p-5 text-[12px] text-muted space-y-2">
+        <div class="bg-white border border-line rounded-[20px] p-5 text-[12px] text-muted space-y-2">
             <h3 class="font-semibold text-ink text-[13px] flex items-center gap-1.5"><i data-lucide="info" class="w-4 h-4"></i> Cara kerja sinkron</h3>
             <p>Booking berstatus <b>Confirmed</b> dan <b>Completed</b> otomatis dikirim ke Google Calendar. Jika dibatalkan atau dihapus, event-nya ikut dihapus.</p>
             <p>Event yang dibuat tim langsung di Google Calendar (meeting, survei lokasi) ikut tampil di sini dengan warna biru.</p>

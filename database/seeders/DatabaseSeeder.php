@@ -74,7 +74,7 @@ class DatabaseSeeder extends Seeder
         // Password bawaan staf wajib diganti saat login pertama (hardening login)
         User::whereIn('role', ['owner', 'finance', 'operations'])->update(['must_change_password' => true]);
         $customer = User::create([
-            'name' => 'Yoas Immanuel', 'email' => 'customer@google.com', 'password' => 'password', 'role' => 'customer',
+            'name' => 'Ales Mahendra', 'email' => 'customer@google.com', 'password' => 'password', 'role' => 'customer',
             'phone' => '+62 812-3456-7890', 'company' => 'PT Digital Synergy Indonesia', 'address' => 'Jl. Gatot Subroto No. 45, Bandung, Indonesia',
         ]);
 
@@ -243,8 +243,8 @@ class DatabaseSeeder extends Seeder
         $start = Carbon::today()->addDays(10);
         $this->booking($customer, [
             'event_name' => 'Corporate Gathering & Product Launch', 'start_date' => $start, 'end_date' => $start->copy()->addDays(2),
-            'venue_name' => 'Graha Telkom Convention Hall', 'venue_address' => 'Jl. Japati No. 1, Sadang Serang, Coblong, Kota Bandung, Jawa Barat 40133',
-            'expected_pax' => 450, 'pic_name' => 'Yoas Immanuel', 'pic_phone' => '+62 812-3456-7890', 'delivery_point' => 'Dock B Rear Gate',
+            'venue_name' => 'Graha Sanggabuana Convention Hall', 'venue_address' => 'Jl. Asia Afrika No. 88, Braga, Sumur Bandung, Kota Bandung, Jawa Barat 40111',
+            'expected_pax' => 450, 'pic_name' => 'Ales Mahendra', 'pic_phone' => '+62 812-3456-7890', 'delivery_point' => 'Dock B Rear Gate',
             'status' => 'confirmed', 'phase_title' => 'Warehouse Rigging Bay #2', 'phase_note' => 'Hardware QA diagnostics, DMX channel patch assignment & flight case sealing underway by Tech Lead Yandi.',
             'fleet_name' => 'Bandung Central Fleet #04', 'driver_name' => 'Rudi Hartono (Heavy Flatbed Rig C-12)',
             'site_instructions' => "Use loading dock B via rear gate.\nFreight elevator booked for 08:30 AM rig setup.\nAccess permit pre-submitted.",
@@ -262,7 +262,7 @@ class DatabaseSeeder extends Seeder
         $this->booking($customer, [
             'event_name' => 'Private Acoustic Wedding Reception', 'start_date' => $s2, 'end_date' => $s2->copy()->addDay(),
             'venue_name' => 'The Gaia Hotel, Bandung', 'venue_note' => 'Mountain Terrace Ballroom', 'venue_address' => 'Jl. Dr. Setiabudi No. 430, Bandung',
-            'pic_name' => 'Yoas Immanuel', 'pic_phone' => '+62 812-3456-7890', 'status' => 'confirmed', 'inspection_label' => 'Rider Approved',
+            'pic_name' => 'Ales Mahendra', 'pic_phone' => '+62 812-3456-7890', 'status' => 'confirmed', 'inspection_label' => 'Rider Approved',
             'crew_note' => 'Includes wireless in-ear monitors & sound technician soundcheck at 14:00 WIB',
         ], [
             ['package', 'Wedding & Gala Reception', 'Acoustic Trio Ensemble, LED PAR 54x3W (x8), Wireless Mics (x4)', 'Package', 1, 1, 11800000, '1519167758481-83f550bb49b3'],
@@ -273,7 +273,7 @@ class DatabaseSeeder extends Seeder
         $this->booking($customer, [
             'event_name' => 'Year-End Corporate Gala Dinner', 'start_date' => $s3, 'end_date' => $s3->copy()->addDays(2),
             'venue_name' => 'Trans Luxury Hotel, Bandung', 'venue_note' => 'Grand Ballroom Main Rig', 'venue_address' => 'Jl. Gatot Subroto No. 289, Bandung',
-            'pic_name' => 'Yoas Immanuel', 'pic_phone' => '+62 812-3456-7890', 'status' => 'pending', 'hold_expires_at' => now()->addHours(32),
+            'pic_name' => 'Ales Mahendra', 'pic_phone' => '+62 812-3456-7890', 'status' => 'pending', 'hold_expires_at' => now()->addHours(32),
             'phase_title' => 'Menunggu pembayaran DP',
         ], [
             ['package', 'Corporate Event Package', 'Turnkey Corporate Package, Digital Mixer Yamaha TF1, On-site Sound Engineer', 'Package', 1, 1, 8000000, '1587825140708-dfaf72ae4b04'],
@@ -283,7 +283,7 @@ class DatabaseSeeder extends Seeder
         $s4 = Carbon::today()->subDays(30);
         $this->booking($customer, [
             'event_name' => 'Townhall Q3 2026', 'start_date' => $s4, 'end_date' => $s4->copy()->addDay(),
-            'venue_name' => 'Telkom Landmark Tower', 'venue_address' => 'Jl. Gatot Subroto Kav. 52, Jakarta', 'pic_name' => 'Yoas Immanuel', 'pic_phone' => '+62 812-3456-7890',
+            'venue_name' => 'Menara Cakrawala', 'venue_address' => 'Jl. Jend. Sudirman Kav. 45, Jakarta', 'pic_name' => 'Ales Mahendra', 'pic_phone' => '+62 812-3456-7890',
             'status' => 'completed',
         ], [
             ['package', 'Seminar & Hybrid Conference', 'Hybrid conference setup', 'Package', 1, 1, 5200000, '1505373877841-8d25f7d46678'],

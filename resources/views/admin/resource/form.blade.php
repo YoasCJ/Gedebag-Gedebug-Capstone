@@ -5,7 +5,7 @@
 <a href="{{ route("admin.$route.index") }}" class="text-[12px] text-muted flex items-center gap-1 mb-4"><i data-lucide="arrow-left" class="w-3.5 h-3.5"></i> {{ $title }}</a>
 
 <form action="{{ $item->exists ? route("admin.$route.update", $item->id) : route("admin.$route.store") }}" method="POST" enctype="multipart/form-data"
-      class="bg-white border border-line rounded-2xl p-6 grid sm:grid-cols-2 gap-5 max-w-4xl">
+      class="bg-white border border-line rounded-[20px] p-6 grid sm:grid-cols-2 gap-5 max-w-4xl">
     @csrf
     @if ($item->exists) @method('PUT') @endif
 
@@ -23,7 +23,7 @@
 
             @switch($f['type'])
                 @case('textarea')
-                    <textarea name="{{ $name }}" rows="4" class="w-full px-4 py-3 rounded-xl border border-line text-sm outline-none focus:border-ink mt-1">{{ $value }}</textarea>
+                    <textarea name="{{ $name }}" rows="4" class="w-full px-4 py-3 rounded-xl border border-line text-sm outline-none focus:border-brand focus:ring-4 focus:ring-brand/10 mt-1">{{ $value }}</textarea>
                     @break
                 @case('select')
                     <select name="{{ $name }}" class="{{ $cls }} bg-white">
@@ -56,7 +56,7 @@
                             </div>
                         @endif
                         <div class="flex-1 min-w-[240px] space-y-2">
-                            <input type="file" name="{{ $name }}" accept="image/*" class="block text-[12px] file:mr-3 file:h-9 file:px-4 file:rounded-full file:border-0 file:bg-ink file:text-white file:font-semibold">
+                            <input type="file" name="{{ $name }}" accept="image/*" class="block text-[12px] file:mr-3 file:h-9 file:px-4 file:rounded-xl file:border-0 file:bg-brand file:text-white file:font-semibold">
                             <input name="{{ $name }}_url" placeholder="…atau tempel URL gambar (https://...)" class="{{ $cls }}">
                         </div>
                     </div>
@@ -65,9 +65,9 @@
                     @if ($item->{$name})
                         <div class="flex flex-wrap gap-2 mt-2">@foreach ($item->{$name} as $g)<img src="{{ media_url($g) }}" class="w-24 h-16 object-cover rounded-lg bg-soft">@endforeach</div>
                     @endif
-                    <textarea name="{{ $name }}" rows="3" class="w-full px-4 py-3 rounded-xl border border-line text-[12px] font-mono outline-none focus:border-ink mt-2" placeholder="Satu path / URL per baris">{{ is_array($value) ? implode("\n", $value) : $value }}</textarea>
+                    <textarea name="{{ $name }}" rows="3" class="w-full px-4 py-3 rounded-xl border border-line text-[12px] font-mono outline-none focus:border-brand focus:ring-4 focus:ring-brand/10 mt-2" placeholder="Satu path / URL per baris">{{ is_array($value) ? implode("\n", $value) : $value }}</textarea>
                     <div class="text-[11px] text-muted">Hapus baris untuk membuang foto. Upload foto baru:</div>
-                    <input type="file" name="{{ $name }}_files[]" multiple accept="image/*" class="block text-[12px] mt-1 file:mr-3 file:h-9 file:px-4 file:rounded-full file:border-0 file:bg-ink file:text-white file:font-semibold">
+                    <input type="file" name="{{ $name }}_files[]" multiple accept="image/*" class="block text-[12px] mt-1 file:mr-3 file:h-9 file:px-4 file:rounded-xl file:border-0 file:bg-brand file:text-white file:font-semibold">
                     @break
                 @default
                     <input type="{{ $f['type'] === 'email' ? 'email' : 'text' }}" name="{{ $name }}" value="{{ $value }}" class="{{ $cls }}">
@@ -76,8 +76,8 @@
     @endforeach
 
     <div class="sm:col-span-2 flex gap-3 pt-2">
-        <button class="h-11 px-6 rounded-full bg-ink text-white text-[13px] font-bold">Simpan</button>
-        <a href="{{ route("admin.$route.index") }}" class="h-11 px-6 rounded-full bg-soft text-[13px] font-semibold flex items-center">Batal</a>
+        <button class="h-11 px-6 rounded-xl grad grad-hover text-white text-[13px] font-bold">Simpan</button>
+        <a href="{{ route("admin.$route.index") }}" class="h-11 px-6 rounded-xl bg-soft text-[13px] font-semibold flex items-center">Batal</a>
     </div>
 </form>
 
@@ -89,7 +89,7 @@
 @endphp
 <div class="grid xl:grid-cols-2 gap-5 mt-6 max-w-6xl">
     {{-- Isi paket --}}
-    <div class="bg-white border border-line rounded-2xl p-6">
+    <div class="bg-white border border-line rounded-[20px] p-6">
         <h2 class="font-semibold">Isi Paket (hardware, talent, layanan)</h2>
         <div class="divide-y divide-line mt-3">
             @forelse ($item->items as $pi)
@@ -125,12 +125,12 @@
                 <option value="">Tanpa stok inventori</option>
                 @foreach ($inventoryProducts as $product)<option value="{{ $product->id }}">{{ $product->name }}</option>@endforeach
             </select>
-            <button class="col-span-6 h-10 rounded-full bg-ink text-white text-[12px] font-bold">+ Tambah item</button>
+            <button class="col-span-6 h-10 rounded-xl grad grad-hover text-white text-[12px] font-bold">+ Tambah item</button>
         </form>
     </div>
 
     {{-- Add-on --}}
-    <div class="bg-white border border-line rounded-2xl p-6">
+    <div class="bg-white border border-line rounded-[20px] p-6">
         <h2 class="font-semibold">Add-on (Customize Your Production)</h2>
         <div class="divide-y divide-line mt-3">
             @forelse ($item->addons as $ad)
@@ -150,7 +150,7 @@
             <input name="description" placeholder="Deskripsi singkat" class="{{ $cls }} col-span-6">
             <input name="price" placeholder="Harga (Rp) *" required class="{{ $cls }} col-span-4" oninput="this.value = this.value.replace(/\D/g, '').replace(/\B(?=(\d{3})+(?!\d))/g, '.')">
             <select name="unit" class="{{ $cls }} col-span-2 bg-white"><option value="event">/event</option><option value="sesi">/sesi</option><option value="hari">/hari</option></select>
-            <button class="col-span-6 h-10 rounded-full bg-ink text-white text-[12px] font-bold">+ Tambah add-on</button>
+            <button class="col-span-6 h-10 rounded-xl grad grad-hover text-white text-[12px] font-bold">+ Tambah add-on</button>
         </form>
     </div>
 </div>

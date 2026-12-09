@@ -14,7 +14,7 @@
     $fmt = fn ($v) => is_array($v) ? json_encode($v, JSON_UNESCAPED_UNICODE) : (is_null($v) ? '—' : (string) $v);
 @endphp
 
-<div class="bg-white border border-line rounded-2xl p-4 mb-4 text-[12.5px] text-muted flex flex-wrap items-center gap-x-6 gap-y-2">
+<div class="bg-white border border-line rounded-[20px] p-4 mb-4 text-[12.5px] text-muted flex flex-wrap items-center gap-x-6 gap-y-2">
     <span class="flex items-center gap-1.5"><i data-lucide="shield-check" class="w-4 h-4 text-ink"></i> Semua perubahan data penting tercatat otomatis dan <b class="text-ink">tidak bisa diubah atau dihapus</b>.</span>
     @if ($failedToday)
         <a href="{{ route('admin.activity-logs.index', ['action' => 'login_failed', 'from' => today()->toDateString()]) }}" class="flex items-center gap-1.5 text-amber-700 font-semibold">
@@ -24,7 +24,7 @@
 </div>
 
 <form method="GET" class="flex flex-wrap items-center gap-2 mb-4">
-    <div class="flex items-center gap-2 bg-white border border-line rounded-full px-4 h-10 w-full sm:w-64">
+    <div class="flex items-center gap-2 bg-white border border-line rounded-xl px-4 h-11 focus-within:border-brand w-full sm:w-64">
         <i data-lucide="search" class="w-4 h-4 text-muted"></i>
         <input name="q" value="{{ $filters['q'] ?? '' }}" placeholder="Cari keterangan / pengguna..." class="text-sm outline-none w-full">
     </div>
@@ -38,12 +38,12 @@
     </select>
     <input type="date" name="from" value="{{ $filters['from'] ?? '' }}" class="{{ $cls }}" title="Dari tanggal">
     <input type="date" name="to" value="{{ $filters['to'] ?? '' }}" class="{{ $cls }}" title="Sampai tanggal">
-    <button class="h-10 px-5 rounded-full bg-ink text-white text-[13px] font-bold">Filter</button>
+    <button class="h-10 px-5 rounded-xl grad grad-hover text-white text-[13px] font-bold">Filter</button>
     @if (array_filter($filters))<a href="{{ route('admin.activity-logs.index') }}" class="text-[12px] text-muted">Reset</a>@endif
-    <a href="{{ route('admin.activity-logs.export', $filters) }}" class="ml-auto h-10 px-5 rounded-full bg-white border border-line text-[13px] font-semibold flex items-center gap-2"><i data-lucide="download" class="w-4 h-4"></i> Unduh CSV</a>
+    <a href="{{ route('admin.activity-logs.export', $filters) }}" class="ml-auto h-10 px-5 rounded-xl bg-white border border-line text-[13px] font-semibold flex items-center gap-2"><i data-lucide="download" class="w-4 h-4"></i> Unduh CSV</a>
 </form>
 
-<div class="bg-white border border-line rounded-2xl overflow-x-auto">
+<div class="bg-white border border-line rounded-[20px] overflow-x-auto">
     <table class="w-full text-[13px]">
         <thead class="bg-soft/60 text-left text-[11px] uppercase tracking-wider text-muted">
             <tr>

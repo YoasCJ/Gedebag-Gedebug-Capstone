@@ -16,13 +16,13 @@
         @endif
     @endif
     <div class="ml-auto flex gap-2">
-        <a href="{{ route('bookings.show', $booking) }}" target="_blank" class="h-9 px-4 rounded-full bg-white border border-line text-[12px] font-semibold flex items-center gap-1.5"><i data-lucide="eye" class="w-3.5 h-3.5"></i> Tampilan customer</a>
+        <a href="{{ route('bookings.show', $booking) }}" target="_blank" class="h-9 px-4 rounded-xl bg-white border border-line text-[12px] font-semibold flex items-center gap-1.5"><i data-lucide="eye" class="w-3.5 h-3.5"></i> Tampilan customer</a>
         @if ($booking->invoice_available)
-        <a href="{{ route('bookings.invoice', $booking) }}" target="_blank" class="h-9 px-4 rounded-full bg-white border border-line text-[12px] font-semibold flex items-center gap-1.5"><i data-lucide="receipt" class="w-3.5 h-3.5"></i> Invoice</a>
+        <a href="{{ route('bookings.invoice', $booking) }}" target="_blank" class="h-9 px-4 rounded-xl bg-white border border-line text-[12px] font-semibold flex items-center gap-1.5"><i data-lucide="receipt" class="w-3.5 h-3.5"></i> Invoice</a>
         @endif
         @can('bookings.delete')
         <form action="{{ route('admin.bookings.destroy', $booking) }}" method="POST" onsubmit="return confirm('Hapus booking ini permanen?')">@csrf @method('DELETE')
-            <button class="h-9 px-4 rounded-full text-red-600 bg-red-50 text-[12px] font-semibold">Hapus</button>
+            <button class="h-9 px-4 rounded-xl text-red-600 bg-red-50 text-[12px] font-semibold">Hapus</button>
         </form>
         @endcan
     </div>
@@ -31,7 +31,7 @@
 <div class="grid xl:grid-cols-[1fr_380px] gap-5 items-start">
     <div class="space-y-5">
         @if ($booking->negotiation_status !== null || ($booking->status === 'pending' && $booking->amount_paid === 0))
-            <section class="bg-white border border-line rounded-2xl p-6">
+            <section class="bg-white border border-line rounded-[20px] p-6">
                 <h2 class="font-semibold">Negosiasi</h2>
                 <p class="text-sm text-muted mt-1">
                     {{ match ($booking->negotiation_status) {
@@ -54,9 +54,9 @@
                                 <input type="email" name="customer_email" value="{{ old('customer_email', $booking->customer_email) }}" class="{{ $cls }} mt-1">
                             </label>
                             <div class="sm:col-span-2 flex gap-2">
-                                <button name="decision" value="approve" class="px-4 py-2 rounded-full bg-ink text-white text-sm font-semibold">{{ $booking->negotiation_status === 'approved' ? 'Simpan ACC' : 'ACC harga' }}</button>
+                                <button name="decision" value="approve" class="px-4 py-2 rounded-xl grad grad-hover text-white text-sm font-semibold">{{ $booking->negotiation_status === 'approved' ? 'Simpan ACC' : 'ACC harga' }}</button>
                                 @if ($booking->amount_paid === 0)
-                                    <button name="decision" value="reject" formnovalidate onclick="return confirm('Tolak pesanan dan lepas stok?')" class="px-4 py-2 rounded-full bg-red-50 text-red-700 text-sm font-semibold">Tolak</button>
+                                    <button name="decision" value="reject" formnovalidate onclick="return confirm('Tolak pesanan dan lepas stok?')" class="px-4 py-2 rounded-xl bg-red-50 text-red-700 text-sm font-semibold">Tolak</button>
                                 @endif
                             </div>
                         </form>
@@ -64,7 +64,7 @@
                 @endcan
             </section>
         @endif
-        <form action="{{ route('admin.bookings.update', $booking) }}" method="POST" class="bg-white border border-line rounded-2xl p-6">
+        <form action="{{ route('admin.bookings.update', $booking) }}" method="POST" class="bg-white border border-line rounded-[20px] p-6">
             @csrf @method('PUT')
             @php
                 $canOps = auth()->user()->can('bookings.manage');
@@ -132,11 +132,11 @@
             </div>
             </fieldset>
             @if ($canOps || $canFinance)
-            <button class="mt-6 h-11 px-8 rounded-full bg-ink text-white text-[13px] font-bold">Simpan Perubahan</button>
+            <button class="mt-6 h-11 px-8 rounded-xl grad grad-hover text-white text-[13px] font-bold">Simpan Perubahan</button>
             @endif
         </form>
 
-        <div class="bg-white border border-line rounded-2xl p-6">
+        <div class="bg-white border border-line rounded-[20px] p-6">
             <h2 class="font-semibold">Item Booking</h2>
             <table class="w-full text-[13px] mt-3">
                 <thead class="text-left text-[11px] uppercase text-muted"><tr><th class="py-2">Item</th><th>Qty</th><th>Hari</th><th class="text-right">Rate</th><th class="text-right">Subtotal</th><th></th></tr></thead>
@@ -169,7 +169,7 @@
                 <input name="qty" type="number" value="1" min="1" class="{{ $cls }}" title="Qty">
                 <input name="days" type="number" value="1" min="1" class="{{ $cls }}" title="Hari">
                 <input name="rate" placeholder="Rate (Rp)" required class="{{ $cls }} col-span-2 sm:col-span-1">
-                <button class="col-span-2 h-10 mt-1 rounded-full bg-ink text-white text-[12px] font-bold">+ Tambah</button>
+                <button class="col-span-2 h-10 mt-1 rounded-xl grad grad-hover text-white text-[12px] font-bold">+ Tambah</button>
             </form>
             @endcan
         </div>
@@ -177,13 +177,13 @@
 
     <aside class="space-y-5">
         @if ($booking->status === 'completed' && $booking->access_token)
-            <section class="bg-white border border-line rounded-2xl p-5">
+            <section class="bg-white border border-line rounded-[20px] p-5">
                 <h2 class="font-semibold">Link feedback customer</h2>
                 <input type="url" readonly aria-label="Link feedback customer" value="{{ $booking->summary_url }}"
                        class="{{ $cls }} mt-2" onclick="this.select()">
             </section>
         @endif
-        <div class="bg-white border border-line rounded-2xl p-5 text-[13px] space-y-1.5">
+        <div class="bg-white border border-line rounded-[20px] p-5 text-[13px] space-y-1.5">
             <h2 class="font-semibold mb-2">Ringkasan</h2>
             <div class="flex justify-between"><span class="text-muted">Subtotal</span><span>{{ rupiah($booking->subtotal) }}</span></div>
             <div class="flex justify-between"><span class="text-muted">Logistik</span><span>{{ rupiah($booking->logistics_fee) }}</span></div>
@@ -202,7 +202,7 @@
             @endif
         </div>
 
-        <div class="bg-white border border-line rounded-2xl p-5">
+        <div class="bg-white border border-line rounded-[20px] p-5">
             <h2 class="font-semibold">Pembayaran</h2>
             @if ($booking->invoice_issued_at)
                 <p class="text-sm text-muted mt-1">
@@ -233,8 +233,8 @@
                         </div>
                         @if ($p->status === 'pending' && $canFinance)
                             <form action="{{ route('admin.payments.verify', $p) }}" method="POST" class="flex gap-2 mt-2">@csrf
-                                <button name="action" value="verify" class="h-8 px-3 rounded-full bg-emerald-600 text-white text-[12px] font-semibold">Verifikasi</button>
-                                <button name="action" value="reject" class="h-8 px-3 rounded-full bg-red-50 text-red-600 text-[12px] font-semibold">Tolak</button>
+                                <button name="action" value="verify" class="h-8 px-3 rounded-xl bg-emerald-600 text-white text-[12px] font-semibold">Verifikasi</button>
+                                <button name="action" value="reject" class="h-8 px-3 rounded-xl bg-red-50 text-red-600 text-[12px] font-semibold">Tolak</button>
                             </form>
                         @endif
                     </div>
@@ -262,7 +262,7 @@
                         @endif
                         <button type="button" onclick="this.form.amount.value = '{{ number_format($booking->remaining, 0, ',', '.') }}'" class="px-2.5 py-1 rounded-full bg-soft">Isi pelunasan {{ rupiah($booking->remaining) }}</button>
                     </div>
-                    <button class="col-span-2 h-10 mt-1 rounded-full bg-ink text-white text-[12px] font-bold">Catat Pembayaran</button>
+                    <button class="col-span-2 h-10 mt-1 rounded-xl grad grad-hover text-white text-[12px] font-bold">Catat Pembayaran</button>
                 </form>
             @elseif ($booking->remaining > 0)
                 <div class="mt-3 border-t border-line pt-3 text-[12px] text-muted flex items-center gap-1.5"><i data-lucide="lock" class="w-4 h-4"></i> Pencatatan & verifikasi pembayaran hanya untuk Admin Keuangan / Owner.</div>
@@ -271,7 +271,7 @@
             @endif
         </div>
 
-        <div class="bg-white border border-line rounded-2xl p-5 text-[12.5px]">
+        <div class="bg-white border border-line rounded-[20px] p-5 text-[12.5px]">
             <h2 class="font-semibold mb-2">Riwayat Pipeline</h2>
             @foreach ($booking->logs as $log)
                 <div class="flex justify-between py-1"><span>{{ \App\Models\Booking::STAGES[$log->stage]['label'] }}</span><span class="text-muted">{{ $log->occurred_at->format('j M, H:i') }}</span></div>

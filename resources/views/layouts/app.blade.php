@@ -136,7 +136,7 @@
     <div class="flex-1 min-w-0">
         <header class="bg-soft/80 backdrop-blur h-16 px-4 sm:px-8 flex items-center gap-3 sticky top-0 z-20">
             <button class="lg:hidden grid place-items-center w-10 h-10 rounded-xl bg-white border border-line" @click="side = true"><i data-lucide="menu" class="w-5 h-5"></i></button>
-            @unless (request()->routeIs('admin.dashboard'))<h1 class="text-[17px] font-bold tracking-tight">@yield('title', 'Dashboard')</h1>@endunless
+            @unless (request()->routeIs('admin.dashboard'))<h1 class="text-[20px] sm:text-[22px] font-extrabold tracking-[-.03em]">@yield('title', 'Dashboard')</h1>@endunless
             <div class="ml-auto flex items-center gap-2">
                 <a href="{{ route('home') }}" target="_blank" class="h-10 px-4 rounded-xl bg-white border border-line text-[13px] font-semibold flex items-center gap-2"><i data-lucide="external-link" class="w-4 h-4"></i><span class="hidden sm:inline">Lihat website</span></a>
             </div>
