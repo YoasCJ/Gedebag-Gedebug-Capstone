@@ -161,6 +161,9 @@
 </body>
 @else
 <body class="bg-white text-ink font-sans antialiased">
+    @if (demo_vendor())
+        <div class="grad text-white text-center text-[12.5px] font-semibold py-1.5 px-4 no-print">✨ Contoh website untuk {{ demo_vendor() }}</div>
+    @endif
     {{-- ===== HEADER ===== --}}
     @php
         $nav = [

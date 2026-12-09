@@ -57,6 +57,9 @@ if (! function_exists('remember_guest_order')) {
 if (! function_exists('setting')) {
     function setting(string $key, $default = null)
     {
+        if ($key === 'site_name' && ($vendor = demo_vendor())) {
+            return $vendor;
+        }
         try {
             return Setting::get($key, $default);
         } catch (\Throwable) {
@@ -145,3 +148,27 @@ if (! function_exists('wa_link')) {
     }
 }
 
+
+if (! function_exists('demo_vendor')) {
+    /** Nama vendor dari link personal /untuk/{slug} (cookie), hanya di website demo. */
+    function demo_vendor(): ?string
+    {
+        if (! config('plans.demo')) {
+            return null;
+        }
+        $name = request()->attributes->get('demo_vendor') ?? request()->cookie('cj_demo_vendor');
+
+        return is_string($name) && $name !== '' ? mb_substr($name, 0, 40) : null;
+    }
+}
+
+if (! function_exists('vendor_name_from_slug')) {
+    /** "rakasound-sys" -> "Rakasound Sys", bagian ALLCAPS tetap. */
+    function vendor_name_from_slug(string $slug): string
+    {
+        $slug = preg_replace('/[^A-Za-z0-9-]/', '', $slug);
+        $parts = array_filter(explode('-', mb_substr($slug, 0, 40)));
+
+        return implode(' ', array_map(fn ($w) => $w === strtoupper($w) ? $w : ucfirst(strtolower($w)), $parts));
+    }
+}

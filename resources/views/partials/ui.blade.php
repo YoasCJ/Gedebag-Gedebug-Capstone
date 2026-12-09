@@ -2,7 +2,9 @@
 @switch($ui)
 @case('logo')
     <a href="{{ route('home') }}" class="flex items-center gap-2 shrink-0">
-        @if (setting('logo'))
+        @if (demo_vendor())
+            <span class="grid place-items-center w-9 h-9 rounded-xl grad text-white font-extrabold text-[13px]">{{ collect(explode(' ', demo_vendor()))->take(2)->map(fn ($w) => mb_substr($w, 0, 1))->implode('') }}</span>
+        @elseif (setting('logo'))
             <img src="{{ media_url(setting('logo')) }}" alt="{{ setting('site_name', 'CJ Entertainment') }}" class="h-7 w-auto">
         @else
             <span class="grid place-items-center w-9 h-9 rounded-xl grad text-white"><i data-lucide="audio-lines" class="w-4 h-4"></i></span>

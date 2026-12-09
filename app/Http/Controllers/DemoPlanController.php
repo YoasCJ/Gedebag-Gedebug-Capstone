@@ -38,4 +38,16 @@ class DemoPlanController extends Controller
 
         return back()->with('success', "Sekarang kamu melihat paket {$label}.");
     }
+
+    /** Link personal: /untuk/nama-vendor -> website demo dengan nama vendor tsb. */
+    public function vendor(Request $request, string $slug)
+    {
+        abort_unless(config('plans.demo'), 404);
+        $name = vendor_name_from_slug($slug);
+        abort_if($name === '', 404);
+
+        Cookie::queue('cj_demo_vendor', $name, self::MINUTES);
+
+        return redirect()->route('home');
+    }
 }

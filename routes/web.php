@@ -42,6 +42,7 @@ Route::middleware('feature:booking')->group(function () {
 
 // Website demo: panel "Coba paket" (hanya aktif kalau DEMO_FEATURE_PANEL=true)
 Route::post('/demo/paket', [DemoPlanController::class, 'update'])->middleware('throttle:30,1')->name('demo.plan');
+Route::get('/untuk/{slug}', [DemoPlanController::class, 'vendor'])->where('slug', '[A-Za-z0-9-]{1,60}')->name('demo.vendor');
 
 // ---------- Auth ----------
 Route::middleware('guest')->group(function () {
