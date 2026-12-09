@@ -72,7 +72,10 @@ class DatabaseSeeder extends Seeder
         User::create(['name' => 'Admin Keuangan', 'email' => 'keuangan@google.com', 'password' => 'password', 'role' => 'finance', 'phone' => '+62 812-0000-0001']);
         User::create(['name' => 'Admin Operasional', 'email' => 'operasional@google.com', 'password' => 'password', 'role' => 'operations', 'phone' => '+62 812-0000-0002']);
         // Password bawaan staf wajib diganti saat login pertama (hardening login)
-        User::whereIn('role', ['owner', 'finance', 'operations'])->update(['must_change_password' => true]);
+        // Akun staf wajib ganti password saat login pertama, kecuali di website demo
+        if (! env('DEMO_SKIP_PASSWORD_CHANGE')) {
+            User::whereIn('role', ['owner', 'finance', 'operations'])->update(['must_change_password' => true]);
+        }
         $customer = User::create([
             'name' => 'Ales Mahendra', 'email' => 'customer@google.com', 'password' => 'password', 'role' => 'customer',
             'phone' => '+62 812-3456-7890', 'company' => 'PT Digital Synergy Indonesia', 'address' => 'Jl. Gatot Subroto No. 45, Bandung, Indonesia',

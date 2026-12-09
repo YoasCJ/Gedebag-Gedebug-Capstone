@@ -16,6 +16,8 @@ return Application::configure(basePath: dirname(__DIR__))
             'permission' => \App\Http\Middleware\EnsurePermission::class,
             'staff.session' => \App\Http\Middleware\EnforceStaffSession::class,
         ]);
+        // Di belakang proxy hosting (Vercel), percayai header X-Forwarded-* supaya URL memakai https
+        $middleware->trustProxies(at: '*');
         $middleware->redirectGuestsTo(fn () => route('login'));
         // Header keamanan untuk semua halaman (perbaikan temuan OWASP ZAP)
         $middleware->append(\App\Http\Middleware\SecurityHeaders::class);
