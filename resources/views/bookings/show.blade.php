@@ -37,7 +37,7 @@
         </div>
     </div>
 
-    @if ($booking->status === 'completed' && ! auth()->user()?->isAdmin())
+    @if (feature('feedback') && $booking->status === 'completed' && ! auth()->user()?->isAdmin())
         @include('bookings.feedback')
     @endif
 

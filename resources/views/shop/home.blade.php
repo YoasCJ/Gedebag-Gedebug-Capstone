@@ -129,31 +129,7 @@
         </div>
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
             @foreach ($packages as $n => $package)
-                @php $saved = in_array('package-'.$package->id, $wishKeys ?? []); @endphp
-                <div class="reveal lift group bg-white border border-line rounded-2xl p-2.5 flex flex-col" style="--d:{{ $n * 70 }}ms">
-                    <a href="{{ route('packages.show', $package->slug) }}" class="relative block aspect-[4/3] rounded-xl overflow-hidden bg-ink">
-                        <img src="{{ $package->image_url }}" alt="{{ $package->name }}" loading="lazy" class="w-full h-full object-cover group-hover:scale-[1.05] transition duration-700">
-                        @if ($package->tier)<span class="absolute left-2.5 bottom-2.5 text-[10.5px] font-bold uppercase tracking-wider px-2 py-1 rounded-md bg-white/95 text-ink">{{ $package->tier }}</span>@endif
-                        <button type="button" onclick="event.preventDefault(); toggleWish(this, '{{ route('wishlist.toggle', ['package', $package->id]) }}')" class="heart {{ $saved ? 'is-saved' : '' }} absolute top-2.5 right-2.5 grid place-items-center w-9 h-9 rounded-full bg-white shadow-sm" aria-label="Simpan ke wishlist"><i data-lucide="heart" class="w-4 h-4"></i></button>
-                    </a>
-                    <div class="px-1.5 pt-3.5 pb-1 flex-1 flex flex-col">
-                        <a href="{{ route('packages.show', $package->slug) }}" class="text-[15px] font-bold leading-snug hover:text-brand">{{ $package->name }}</a>
-                        <div class="text-[12px] text-muted mt-0.5">{{ $package->category?->name ?? $package->badge }}</div>
-                        <div class="flex flex-wrap gap-x-3 gap-y-1 text-[12px] text-muted mt-2.5">
-                            @if ($package->capacity_max)<span class="flex items-center gap-1"><i data-lucide="users" class="w-3.5 h-3.5"></i>{{ number_format($package->capacity_min, 0, ',', '.') }}–{{ number_format($package->capacity_max, 0, ',', '.') }}</span>@endif
-                            @if ($package->power_watts)<span class="flex items-center gap-1"><i data-lucide="zap" class="w-3.5 h-3.5"></i>{{ number_format($package->power_watts, 0, ',', '.') }} W</span>@endif
-                        </div>
-                        <div class="flex items-end justify-between mt-auto pt-4">
-                            <div>
-                                <div class="text-[14px] sm:text-[16px] font-extrabold whitespace-nowrap">{{ rupiah($package->price) }}</div>
-                                <div class="text-[11px] text-muted">/{{ $package->unit }}</div>
-                            </div>
-                            <form action="{{ route('cart.package', $package) }}" method="POST">@csrf
-                                <button class="grid place-items-center w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-ink hover:bg-brand text-white transition shrink-0" title="Tambah ke keranjang"><i data-lucide="plus" class="w-4 h-4"></i></button>
-                            </form>
-                        </div>
-                    </div>
-                </div>
+                <div class="reveal flex" style="--d:{{ $n * 70 }}ms"><div class="w-full flex flex-col">@include('partials.ui', ['ui' => 'package', 'variant' => 'compact'])</div></div>
             @endforeach
         </div>
     </section>
@@ -174,27 +150,8 @@
             <div x-show="tab === '{{ $c->slug }}'" x-transition.opacity.duration.300ms @if(! $loop->first) x-cloak @endif>
                 <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
                     @foreach ($c->products->take(4) as $product)
-                        @php $isPhoto = $c->card_style === 'photo'; @endphp
-                        <div class="lift group bg-white border border-line rounded-2xl p-2.5 flex flex-col">
-                            <div class="relative aspect-[4/3] rounded-xl overflow-hidden {{ $isPhoto ? 'bg-ink' : 'bg-soft' }}">
-                                <img src="{{ $product->image_url }}" alt="{{ $product->name }}" loading="lazy" class="w-full h-full {{ $isPhoto ? 'object-cover' : 'object-contain p-4 mix-blend-multiply' }} group-hover:scale-[1.05] transition duration-700">
-                                <button type="button" onclick="toggleWish(this, '{{ route('wishlist.toggle', ['product', $product->id]) }}')" class="heart {{ in_array('product-'.$product->id, $wishKeys ?? []) ? 'is-saved' : '' }} absolute top-2.5 right-2.5 grid place-items-center w-9 h-9 rounded-full bg-white shadow-sm" aria-label="Simpan ke wishlist"><i data-lucide="heart" class="w-4 h-4"></i></button>
-                            </div>
-                            <div class="px-1.5 pt-3.5 pb-1 flex-1 flex flex-col">
-                                <h3 class="text-[15px] font-bold leading-snug">{{ $product->name }}</h3>
-                                <p class="text-[12px] text-muted mt-0.5 line-clamp-1">{{ $product->subtitle }}</p>
-                                <a href="{{ route('products.availability', $product) }}" class="inline-flex items-center gap-1 mt-2 text-[12px] font-semibold text-brand hover:underline"><i data-lucide="calendar-days" class="w-3.5 h-3.5"></i> Cek jadwal</a>
-                                <div class="flex items-end justify-between mt-auto pt-4">
-                                    <div>
-                                        <div class="text-[14px] sm:text-[16px] font-extrabold whitespace-nowrap">{{ rupiah($product->price) }}</div>
-                                        <div class="text-[11px] text-muted">/{{ $product->unit }}</div>
-                                    </div>
-                                    <form action="{{ route('cart.product', $product) }}" method="POST">@csrf
-                                        <button class="grid place-items-center w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-ink hover:bg-brand text-white transition shrink-0" title="Tambah ke keranjang"><i data-lucide="plus" class="w-4 h-4"></i></button>
-                                    </form>
-                                </div>
-                            </div>
-                        </div>
+                        @php $product->setRelation('category', $c); @endphp
+                        @include('partials.ui', ['ui' => 'product'])
                     @endforeach
                 </div>
                 <div class="mt-4 text-right">
@@ -230,12 +187,20 @@
 
     {{-- ===== KEUNGGULAN ===== --}}
     <section class="mt-8 grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        @foreach ([
-            ['badge-check', setting('certified_title', 'Certified Sound & Lighting Technicians Included'), setting('certified_text', 'Every rental tier includes full transport logistics, rig check, and live audio engineer standby.')],
-            ['calendar-check', 'Stok per tanggal', 'Equipment & talent dicek otomatis sesuai tanggal acara.'],
-            ['clock', "Hold jadwal {$holdHours} jam", 'Jadwal ditahan setelah checkout sambil diskusi harga.'],
-            ['file-text', 'Invoice & pembayaran tercatat', 'DP, pelunasan, dan progres acara bisa dipantau di My Bookings.'],
-        ] as $n => [$icon, $title, $text])
+        @php
+            $perks = feature('booking') ? [
+                ['badge-check', setting('certified_title', 'Certified Sound & Lighting Technicians Included'), setting('certified_text', 'Every rental tier includes full transport logistics, rig check, and live audio engineer standby.')],
+                ['calendar-check', 'Stok per tanggal', 'Equipment & talent dicek otomatis sesuai tanggal acara.'],
+                ['clock', "Hold jadwal {$holdHours} jam", 'Jadwal ditahan setelah checkout sambil diskusi harga.'],
+                ['file-text', 'Invoice & pembayaran tercatat', 'DP, pelunasan, dan progres acara bisa dipantau di My Bookings.'],
+            ] : [
+                ['badge-check', setting('certified_title', 'Certified Sound & Lighting Technicians Included'), setting('certified_text', 'Every rental tier includes full transport logistics, rig check, and live audio engineer standby.')],
+                ['list-checks', 'Harga & alat transparan', 'Daftar alat, talent, dan paket bisa dilihat kapan saja.'],
+                ['message-circle', 'Respon cepat via WhatsApp', 'Tanya jadwal dan nego harga langsung ke tim kami.'],
+                ['package', 'Paket siap pakai', 'Sound, lighting, talent, dan kru dalam satu paket acara.'],
+            ];
+        @endphp
+        @foreach ($perks as $n => [$icon, $title, $text])
             <div class="reveal bg-white border border-line rounded-2xl p-5 flex gap-3.5" style="--d:{{ $n * 70 }}ms">
                 <span class="grid place-items-center w-11 h-11 rounded-xl bg-brand-soft text-brand shrink-0"><i data-lucide="{{ $icon }}" class="w-5 h-5"></i></span>
                 <div class="min-w-0">

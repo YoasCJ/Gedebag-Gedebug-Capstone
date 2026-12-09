@@ -80,23 +80,23 @@
 <body class="bg-[#f3f3f7] text-ink font-sans antialiased" x-data="{ side: false }">
 @php
     $menu = [
-        // [grup, label, route, ikon, pola aktif, izin yang dibutuhkan]
-        ['Operasional', 'Dashboard', 'admin.dashboard', 'layout-dashboard', 'admin.dashboard', 'admin.access'],
-        ['Operasional', 'Booking', 'admin.bookings.index', 'calendar-check', 'admin.bookings.*', 'bookings.view'],
-        ['Operasional', 'Rekap Uang Masuk', 'admin.cash-receipts.index', 'wallet', 'admin.cash-receipts.*', 'finance.manage'],
-        ['Operasional', 'Feedback', 'admin.feedback.index', 'message-square', 'admin.feedback.*', 'bookings.view'],
-        ['Katalog', 'Produk & Talent', 'admin.products.index', 'speaker', 'admin.products.*', 'catalog.manage'],
-        ['Katalog', 'Kategori Produk', 'admin.categories.index', 'folder', 'admin.categories.*', 'catalog.manage'],
-        ['Katalog', 'Paket Event', 'admin.packages.index', 'package', 'admin.packages.*', 'catalog.manage'],
-        ['Katalog', 'Kategori Paket', 'admin.package-categories.index', 'tags', 'admin.package-categories.*', 'catalog.manage'],
-        ['Katalog', 'Banner Beranda', 'admin.hero-slides.index', 'image', 'admin.hero-slides.*', 'catalog.manage'],
-        ['Sistem', 'Pengguna', 'admin.users.index', 'users', 'admin.users.*', 'users.manage'],
-        ['Sistem', 'Audit Log', 'admin.activity-logs.index', 'history', 'admin.activity-logs.*', 'audit.view'],
-        ['Sistem', 'Backup & Restore', 'admin.backups.index', 'database-backup', 'admin.backups.*', 'backup.manage'],
-        ['Sistem', 'Pengaturan', 'admin.settings', 'settings', 'admin.settings', 'settings.manage'],
+        // [grup, label, route, ikon, pola aktif, izin yang dibutuhkan, fitur paket (null = selalu ada)]
+        ['Operasional', 'Dashboard', 'admin.dashboard', 'layout-dashboard', 'admin.dashboard', 'admin.access', null],
+        ['Operasional', 'Booking', 'admin.bookings.index', 'calendar-check', 'admin.bookings.*', 'bookings.view', 'booking'],
+        ['Operasional', 'Rekap Uang Masuk', 'admin.cash-receipts.index', 'wallet', 'admin.cash-receipts.*', 'finance.manage', 'cash_receipts'],
+        ['Operasional', 'Feedback', 'admin.feedback.index', 'message-square', 'admin.feedback.*', 'bookings.view', 'feedback'],
+        ['Katalog', 'Produk & Talent', 'admin.products.index', 'speaker', 'admin.products.*', 'catalog.manage', null],
+        ['Katalog', 'Kategori Produk', 'admin.categories.index', 'folder', 'admin.categories.*', 'catalog.manage', null],
+        ['Katalog', 'Paket Event', 'admin.packages.index', 'package', 'admin.packages.*', 'catalog.manage', null],
+        ['Katalog', 'Kategori Paket', 'admin.package-categories.index', 'tags', 'admin.package-categories.*', 'catalog.manage', null],
+        ['Katalog', 'Banner Beranda', 'admin.hero-slides.index', 'image', 'admin.hero-slides.*', 'catalog.manage', null],
+        ['Sistem', 'Pengguna', 'admin.users.index', 'users', 'admin.users.*', 'users.manage', 'staff'],
+        ['Sistem', 'Audit Log', 'admin.activity-logs.index', 'history', 'admin.activity-logs.*', 'audit.view', 'audit_log'],
+        ['Sistem', 'Backup & Restore', 'admin.backups.index', 'database-backup', 'admin.backups.*', 'backup.manage', 'backup'],
+        ['Sistem', 'Pengaturan', 'admin.settings', 'settings', 'admin.settings', 'settings.manage', null],
     ];
     // Badge jumlah booking yang masih menunggu konfirmasi.
-    $pendingBookings = auth()->user()->can('bookings.view') ? \App\Models\Booking::where('status', 'pending')->count() : 0;
+    $pendingBookings = feature('booking') && auth()->user()->can('bookings.view') ? \App\Models\Booking::where('status', 'pending')->count() : 0;
 @endphp
 <div class="flex min-h-screen">
     <aside :class="side ? 'translate-x-0' : '-translate-x-full'" class="fixed lg:sticky top-0 z-40 h-screen w-64 bg-ink text-white px-4 py-5 flex flex-col transition lg:translate-x-0 overflow-hidden">
@@ -108,8 +108,8 @@
         </a>
         <nav class="relative mt-2 flex-1 overflow-y-auto scrollbar-none">
             @php $group = null; @endphp
-            @foreach ($menu as [$grp, $label, $route, $icon, $pattern, $permission])
-                @continue(! auth()->user()->can($permission))
+            @foreach ($menu as [$grp, $label, $route, $icon, $pattern, $permission, $feature])
+                @continue(! auth()->user()->can($permission) || ($feature && ! feature($feature)))
                 @if ($grp !== $group)
                     @php $group = $grp; @endphp
                     <div class="text-[10.5px] tracking-[.12em] uppercase font-bold text-white/35 mt-5 mb-1.5 px-3">{{ $grp }}</div>
@@ -156,6 +156,7 @@
         </main>
     </div>
 </div>
+@includeWhen(config('plans.demo'), 'partials.demo-panel')
 <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
 </body>
 @else
@@ -166,14 +167,20 @@
             ['Home', route('home'), request()->routeIs('home')],
             ['Products', route('products'), request()->routeIs('products')],
             ['Packages', route('packages'), request()->routeIs('packages*')],
-            ['My Bookings', route('bookings.index'), request()->routeIs('bookings.*')],
         ];
+        if (feature('booking')) {
+            $nav[] = ['My Bookings', route('bookings.index'), request()->routeIs('bookings.*')];
+        }
         // Header transparan di atas hero gelap (saat ini tidak dipakai: beranda memakai header putih).
         $heroNav = false;
     @endphp
     <div class="bg-ink text-white text-[12px] no-print">
         <div class="max-w-[1240px] mx-auto px-4 sm:px-6 h-9 flex items-center justify-center gap-3 sm:gap-5 overflow-x-auto scrollbar-none whitespace-nowrap">
-            <span class="flex items-center gap-1.5"><i data-lucide="calendar-clock" class="w-3.5 h-3.5 text-brand-light"></i> Jadwal ditahan {{ (int) setting('hold_hours', 48) }} jam setelah checkout</span>
+            @if (feature('booking'))
+                <span class="flex items-center gap-1.5"><i data-lucide="calendar-clock" class="w-3.5 h-3.5 text-brand-light"></i> Jadwal ditahan {{ (int) setting('hold_hours', 48) }} jam setelah checkout</span>
+            @else
+                <span class="flex items-center gap-1.5"><i data-lucide="message-circle" class="w-3.5 h-3.5 text-brand-light"></i> Cek jadwal & harga langsung via WhatsApp</span>
+            @endif
             <span class="text-white/30">|</span>
             <span class="flex items-center gap-1.5"><i data-lucide="wallet" class="w-3.5 h-3.5 text-brand-light"></i> DP {{ (int) setting('dp_percent', 30) }}% untuk konfirmasi</span>
             <span class="hidden sm:inline text-white/30">|</span>
@@ -196,12 +203,14 @@
                     <input name="q" value="{{ request('q') }}" placeholder="Cari sound, lighting, talent…" class="bg-transparent text-[12px] outline-none w-full {{ $heroNav ? 'placeholder:text-white/60' : 'placeholder:text-muted' }}">
                 </form>
 
+                @if (feature('booking'))
                 <a href="{{ route('cart.index') }}" class="relative grid place-items-center w-10 h-10 rounded-full {{ $heroNav ? 'bg-white/10 border border-white/20 hover:bg-white/20' : 'hover:bg-soft' }}" title="Keranjang">
                     <i data-lucide="shopping-bag" class="w-[18px] h-[18px]"></i>
                     @if ($cartCount ?? 0)
                         <span class="absolute -top-0.5 -right-0.5 min-w-[17px] h-[17px] px-1 rounded-full bg-brand text-white text-[10px] font-bold grid place-items-center">{{ $cartCount }}</span>
                     @endif
                 </a>
+                @endif
 
                 <div class="relative" @click.outside="menu = false">
                     <button @click="menu = !menu" class="grid place-items-center w-10 h-10 rounded-full grad text-white" title="Akun">
@@ -216,8 +225,8 @@
                             @if (auth()->user()->isAdmin())
                                 <a href="{{ route('admin.dashboard') }}" class="flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-soft"><i data-lucide="layout-dashboard" class="w-4 h-4"></i> Admin Panel</a>
                             @endif
-                            <a href="{{ route('bookings.index') }}" class="flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-soft"><i data-lucide="calendar-check" class="w-4 h-4"></i> My Bookings</a>
-                            <a href="{{ route('wishlist') }}" class="flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-soft"><i data-lucide="heart" class="w-4 h-4"></i> Wishlist</a>
+                            @if (feature('booking'))<a href="{{ route('bookings.index') }}" class="flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-soft"><i data-lucide="calendar-check" class="w-4 h-4"></i> My Bookings</a>@endif
+                            @if (feature('wishlist'))<a href="{{ route('wishlist') }}" class="flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-soft"><i data-lucide="heart" class="w-4 h-4"></i> Wishlist</a>@endif
                             <form action="{{ route('logout') }}" method="POST">@csrf
                                 <button class="w-full flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-soft text-red-600"><i data-lucide="log-out" class="w-4 h-4"></i> Logout</button>
                             </form>
@@ -321,6 +330,7 @@
         </div>
     </footer>
 
+    @includeWhen(config('plans.demo'), 'partials.demo-panel')
     <script>
         document.addEventListener('DOMContentLoaded', () => window.lucide && lucide.createIcons());
         // Toggle wishlist tanpa reload halaman

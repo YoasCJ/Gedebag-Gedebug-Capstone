@@ -15,6 +15,7 @@ return Application::configure(basePath: dirname(__DIR__))
             'admin' => \App\Http\Middleware\EnsureAdmin::class,
             'permission' => \App\Http\Middleware\EnsurePermission::class,
             'staff.session' => \App\Http\Middleware\EnforceStaffSession::class,
+            'feature' => \App\Http\Middleware\EnsureFeature::class,
         ]);
         // Di belakang proxy hosting (Vercel), percayai header X-Forwarded-* supaya URL memakai https
         $middleware->trustProxies(at: '*');

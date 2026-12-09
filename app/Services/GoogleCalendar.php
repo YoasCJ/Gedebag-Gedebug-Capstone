@@ -28,6 +28,10 @@ class GoogleCalendar
 
     public function isConfigured(): bool
     {
+        if (! feature('google_calendar')) {
+            return false; // add-on Google Calendar tidak termasuk paket klien
+        }
+
         return filled($this->calendarId()) && is_readable((string) config('services.google_calendar.credentials'));
     }
 

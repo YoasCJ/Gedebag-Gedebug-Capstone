@@ -176,7 +176,7 @@
     </div>
 
     <aside class="space-y-5">
-        @if ($booking->status === 'completed' && $booking->access_token)
+        @if (feature('feedback') && $booking->status === 'completed' && $booking->access_token)
             <section class="bg-white border border-line rounded-[20px] p-5">
                 <h2 class="font-semibold">Link feedback customer</h2>
                 <input type="url" readonly aria-label="Link feedback customer" value="{{ $booking->summary_url }}"

@@ -14,7 +14,7 @@
         <a href="{{ route('packages') }}" class="hover:underline">Packages</a><i data-lucide="chevron-right" class="w-3 h-3 text-muted"></i>
         <span class="font-semibold">{{ $package->name }}</span>
         <div class="ml-auto flex items-center gap-2 bg-soft rounded-full px-3 py-1">
-            <i data-lucide="calendar" class="w-3.5 h-3.5"></i> Tanggal acara diisi saat checkout
+            <i data-lucide="calendar" class="w-3.5 h-3.5"></i> {{ feature('booking') ? 'Tanggal acara diisi saat checkout' : 'Cek jadwal lewat WhatsApp' }}
             <span class="w-1.5 h-1.5 rounded-full {{ $package->available ? 'bg-emerald-500' : 'bg-red-500' }}"></span>
             <span class="font-semibold">{{ $package->available ? 'Tersedia' : 'Stok habis' }}</span>
         </div>
@@ -37,9 +37,11 @@
                         <span class="text-[10px] font-bold tracking-[.1em] uppercase px-2.5 py-1 rounded {{ $i === 0 ? 'grad text-white' : 'bg-white text-ink' }}">{{ $tag }}</span>
                     @endforeach
                 </div>
+                @if (feature('wishlist'))
                 <form action="{{ route('wishlist.toggle', ['package', $package->id]) }}" method="POST" class="absolute top-3 right-3">@csrf
                     <button class="heart {{ $saved ? 'is-saved' : '' }} grid place-items-center w-9 h-9 rounded-full bg-white/90"><i data-lucide="heart" class="w-4 h-4"></i></button>
                 </form>
+                @endif
             </div>
             @if (count($images) > 1)
                 <div class="grid grid-cols-4 gap-2 mt-2">
@@ -127,7 +129,7 @@
                 <div class="mt-1"><span class="text-3xl font-bold tracking-tight" x-text="'Rp ' + total.toLocaleString('id-ID')">{{ rupiah($package->price) }}</span> <span class="text-[11px] text-muted">/ {{ $package->unit ?: 'paket' }}</span></div>
 
                 <div class="bg-soft rounded-xl p-3 mt-4 text-[11.5px] space-y-1.5">
-                    <div class="flex justify-between"><span class="flex items-center gap-1.5 text-muted"><i data-lucide="calendar" class="w-3.5 h-3.5"></i> Tanggal acara:</span><span class="font-semibold">Diisi saat checkout</span></div>
+                    <div class="flex justify-between"><span class="flex items-center gap-1.5 text-muted"><i data-lucide="calendar" class="w-3.5 h-3.5"></i> Tanggal acara:</span><span class="font-semibold">{{ feature('booking') ? 'Diisi saat checkout' : 'Konfirmasi via WhatsApp' }}</span></div>
                     <div class="flex justify-between"><span class="flex items-center gap-1.5 text-muted"><i data-lucide="map-pin" class="w-3.5 h-3.5"></i> Logistics:</span><span class="font-semibold">{{ setting('support_region', 'Regional Dispatch') }}</span></div>
                     <div class="flex justify-between"><span class="flex items-center gap-1.5 text-muted"><i data-lucide="box" class="w-3.5 h-3.5"></i> Availability:</span>
                         <span class="font-semibold {{ $package->available ? 'text-emerald-600' : 'text-red-600' }}">{{ $package->available ? '✓ Tersedia' : 'Stok habis' }}</span></div>
@@ -144,16 +146,24 @@
                     <div class="text-lg font-bold" x-text="'Rp ' + total.toLocaleString('id-ID')">{{ rupiah($package->price) }}</div>
                 </div>
 
-                <form id="add-package" action="{{ route('cart.package', $package) }}" method="POST" class="mt-5 space-y-2">@csrf
-                    <button name="checkout" value="1" @disabled(! $package->available) class="w-full h-12 rounded-xl grad grad-hover text-white text-[13px] font-bold flex items-center justify-center gap-2 disabled:opacity-40">
-                        <i data-lucide="shopping-bag" class="w-4 h-4"></i> Add Package to Cart <i data-lucide="arrow-right" class="w-4 h-4"></i>
-                    </button>
-                </form>
-                <form action="{{ route('wishlist.toggle', ['package', $package->id]) }}" method="POST">@csrf
-                    <button class="w-full h-10 rounded-xl bg-soft text-[12px] font-semibold flex items-center justify-center gap-2 mt-2">
-                        <i data-lucide="bookmark" class="w-4 h-4"></i> {{ $saved ? 'Remove from Wishlist' : 'Save Configuration to Wishlist' }}
-                    </button>
-                </form>
+                @if (feature('booking'))
+                    <form id="add-package" action="{{ route('cart.package', $package) }}" method="POST" class="mt-5 space-y-2">@csrf
+                        <button name="checkout" value="1" @disabled(! $package->available) class="w-full h-12 rounded-xl grad grad-hover text-white text-[13px] font-bold flex items-center justify-center gap-2 disabled:opacity-40">
+                            <i data-lucide="shopping-bag" class="w-4 h-4"></i> Add Package to Cart <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </button>
+                    </form>
+                @else
+                    <a href="{{ wa_link('Halo, saya tertarik dengan '.$package->name.' ('.rupiah($package->price).'/'.$package->unit.'). Bisa minta info jadwal dan detailnya?') }}" target="_blank" rel="noopener" class="mt-5 w-full h-12 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-[13px] font-bold flex items-center justify-center gap-2">
+                        <i data-lucide="message-circle" class="w-4 h-4"></i> Pesan via WhatsApp
+                    </a>
+                @endif
+                @if (feature('wishlist'))
+                    <form action="{{ route('wishlist.toggle', ['package', $package->id]) }}" method="POST">@csrf
+                        <button class="w-full h-10 rounded-xl bg-soft text-[12px] font-semibold flex items-center justify-center gap-2 mt-2">
+                            <i data-lucide="bookmark" class="w-4 h-4"></i> {{ $saved ? 'Remove from Wishlist' : 'Save Configuration to Wishlist' }}
+                        </button>
+                    </form>
+                @endif
                 <div class="grid grid-cols-3 text-center text-[9.5px] text-muted mt-5 gap-2">
                     <div><i data-lucide="lock" class="w-4 h-4 mx-auto mb-1"></i>256-Bit Secure Escrow</div>
                     <div><i data-lucide="headset" class="w-4 h-4 mx-auto mb-1"></i>24/7 Dispatch Engineer</div>

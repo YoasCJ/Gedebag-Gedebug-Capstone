@@ -5,6 +5,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BookingController;
 use App\Http\Controllers\CartController;
 use App\Http\Controllers\CheckoutController;
+use App\Http\Controllers\DemoPlanController;
 use App\Http\Controllers\ShopController;
 use App\Http\Controllers\WishlistController;
 use Illuminate\Support\Facades\Route;
@@ -12,30 +13,35 @@ use Illuminate\Support\Facades\Route;
 // ---------- Publik ----------
 Route::get('/', [ShopController::class, 'home'])->name('home');
 Route::get('/products', [ShopController::class, 'products'])->name('products');
-Route::get('/products/{product}/availability', [ShopController::class, 'availability'])->name('products.availability');
+Route::get('/products/{product}/availability', [ShopController::class, 'availability'])->name('products.availability')->middleware('feature:booking');
 Route::get('/packages', [ShopController::class, 'packages'])->name('packages');
 Route::get('/packages/{slug}', [ShopController::class, 'package'])->name('packages.show');
 
-Route::get('/cart', [CartController::class, 'index'])->name('cart.index');
-Route::post('/cart/product/{product}', [CartController::class, 'addProduct'])->name('cart.product');
-Route::post('/cart/package/{package}', [CartController::class, 'addPackage'])->name('cart.package');
-Route::patch('/cart/{key}', [CartController::class, 'update'])->name('cart.update');
-Route::delete('/cart/{key}', [CartController::class, 'remove'])->name('cart.remove');
+Route::middleware('feature:booking')->group(function () {
+    Route::get('/cart', [CartController::class, 'index'])->name('cart.index');
+    Route::post('/cart/product/{product}', [CartController::class, 'addProduct'])->name('cart.product');
+    Route::post('/cart/package/{package}', [CartController::class, 'addPackage'])->name('cart.package');
+    Route::patch('/cart/{key}', [CartController::class, 'update'])->name('cart.update');
+    Route::delete('/cart/{key}', [CartController::class, 'remove'])->name('cart.remove');
 
-// Checkout tanpa login → ringkasan pesanan → negosiasi via WhatsApp
-Route::get('/checkout', [CheckoutController::class, 'show'])->name('checkout');
-Route::post('/checkout', [CheckoutController::class, 'store'])->middleware('throttle:10,1');
-Route::get('/order/{token}', [BookingController::class, 'summary'])->name('orders.summary');
-Route::get('/order/{token}/whatsapp', [BookingController::class, 'whatsapp'])->name('orders.whatsapp');
+    // Checkout tanpa login → ringkasan pesanan → negosiasi via WhatsApp
+    Route::get('/checkout', [CheckoutController::class, 'show'])->name('checkout');
+    Route::post('/checkout', [CheckoutController::class, 'store'])->middleware('throttle:10,1');
+    Route::get('/order/{token}', [BookingController::class, 'summary'])->name('orders.summary');
+    Route::get('/order/{token}/whatsapp', [BookingController::class, 'whatsapp'])->name('orders.whatsapp');
 
-// My Bookings: akun yang login + pesanan tamu yang tersimpan di browser ini
-Route::get('/my-bookings', [BookingController::class, 'index'])->name('bookings.index');
-Route::get('/my-bookings/{booking:code}', [BookingController::class, 'show'])->name('bookings.show');
-Route::post('/my-bookings/{booking:code}/feedback', [BookingController::class, 'storeFeedback'])
-    ->middleware('throttle:10,1')->name('bookings.feedback.store');
-Route::get('/my-bookings/{booking:code}/invoice', [BookingController::class, 'invoice'])->name('bookings.invoice');
-Route::get('/invoices/{booking:code}', [BookingController::class, 'emailedInvoice'])
-    ->middleware('signed')->name('bookings.emailed-invoice');
+    // My Bookings: akun yang login + pesanan tamu yang tersimpan di browser ini
+    Route::get('/my-bookings', [BookingController::class, 'index'])->name('bookings.index');
+    Route::get('/my-bookings/{booking:code}', [BookingController::class, 'show'])->name('bookings.show');
+    Route::post('/my-bookings/{booking:code}/feedback', [BookingController::class, 'storeFeedback'])
+        ->middleware(['throttle:10,1', 'feature:feedback'])->name('bookings.feedback.store');
+    Route::get('/my-bookings/{booking:code}/invoice', [BookingController::class, 'invoice'])->name('bookings.invoice');
+    Route::get('/invoices/{booking:code}', [BookingController::class, 'emailedInvoice'])
+        ->middleware('signed')->name('bookings.emailed-invoice');
+});
+
+// Website demo: panel "Coba paket" (hanya aktif kalau DEMO_FEATURE_PANEL=true)
+Route::post('/demo/paket', [DemoPlanController::class, 'update'])->middleware('throttle:30,1')->name('demo.plan');
 
 // ---------- Auth ----------
 Route::middleware('guest')->group(function () {
@@ -47,7 +53,7 @@ Route::middleware('guest')->group(function () {
 Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth')->name('logout');
 
 // ---------- Customer ----------
-Route::middleware('auth')->group(function () {
+Route::middleware(['auth', 'feature:wishlist'])->group(function () {
     Route::get('/wishlist', [WishlistController::class, 'index'])->name('wishlist');
     Route::post('/wishlist/{type}/{id}', [WishlistController::class, 'toggle'])->name('wishlist.toggle');
 });
@@ -65,10 +71,10 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin', 'staff.sess
         Route::get('/settings', [Admin\DashboardController::class, 'settings'])->name('settings');
         Route::post('/settings', [Admin\DashboardController::class, 'saveSettings']);
     });
-    Route::resource('users', Admin\UserController::class)->except('show')->middleware('permission:users.manage');
+    Route::resource('users', Admin\UserController::class)->except('show')->middleware(['permission:users.manage', 'feature:staff']);
 
     // Backup & restore: Owner saja
-    Route::middleware('permission:backup.manage')->prefix('backups')->name('backups.')->group(function () {
+    Route::middleware(['permission:backup.manage', 'feature:backup'])->prefix('backups')->name('backups.')->group(function () {
         Route::get('/', [Admin\BackupController::class, 'index'])->name('index');
         Route::post('/', [Admin\BackupController::class, 'store'])->name('store');
         Route::post('/upload', [Admin\BackupController::class, 'upload'])->name('upload');
@@ -78,7 +84,7 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin', 'staff.sess
     });
 
     // Audit log: Owner saja, hanya baca
-    Route::middleware('permission:audit.view')->group(function () {
+    Route::middleware(['permission:audit.view', 'feature:audit_log'])->group(function () {
         Route::get('activity-logs', [Admin\ActivityLogController::class, 'index'])->name('activity-logs.index');
         Route::get('activity-logs/export', [Admin\ActivityLogController::class, 'export'])->name('activity-logs.export');
     });
@@ -98,40 +104,43 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin', 'staff.sess
         Route::delete('package-addons/{addon}', [Admin\PackageController::class, 'destroyAddon'])->name('packages.addons.destroy');
     });
 
-    Route::middleware('permission:bookings.manage')->group(function () {
-        Route::get('bookings/create', [Admin\BookingController::class, 'create'])->name('bookings.create');
-        Route::post('bookings', [Admin\BookingController::class, 'store'])->name('bookings.store');
-    });
-    Route::post('bookings/{booking}/negotiate', [Admin\BookingController::class, 'negotiate'])
-        ->middleware('permission:bookings.negotiate')->name('bookings.negotiate');
-    Route::patch('bookings/{booking}/invoice-email', [Admin\BookingController::class, 'updateInvoiceEmail'])
-        ->middleware('permission:bookings.negotiate')->name('bookings.invoice-email');
+    // Semua fitur booking hanya ada di paket Booking & Bisnis
+    Route::middleware('feature:booking')->group(function () {
+        Route::middleware('permission:bookings.manage')->group(function () {
+            Route::get('bookings/create', [Admin\BookingController::class, 'create'])->name('bookings.create');
+            Route::post('bookings', [Admin\BookingController::class, 'store'])->name('bookings.store');
+        });
+        Route::post('bookings/{booking}/negotiate', [Admin\BookingController::class, 'negotiate'])
+            ->middleware('permission:bookings.negotiate')->name('bookings.negotiate');
+        Route::patch('bookings/{booking}/invoice-email', [Admin\BookingController::class, 'updateInvoiceEmail'])
+            ->middleware('permission:bookings.negotiate')->name('bookings.invoice-email');
 
-    // Booking: semua staf boleh melihat
-    Route::middleware('permission:bookings.view')->group(function () {
-        Route::get('feedback', [Admin\BookingFeedbackController::class, 'index'])->name('feedback.index');
-        Route::get('bookings', [Admin\BookingController::class, 'index'])->name('bookings.index');
-        // Kalender booking + event Google Calendar (harus sebelum bookings/{booking})
-        Route::get('bookings/calendar', [Admin\CalendarController::class, 'index'])->name('bookings.calendar');
-        Route::get('bookings/calendar/events', [Admin\CalendarController::class, 'events'])->name('bookings.calendar.events');
-        Route::get('bookings/{booking}', [Admin\BookingController::class, 'show'])->name('bookings.show');
+        // Booking: semua staf boleh melihat
+        Route::middleware('permission:bookings.view')->group(function () {
+            Route::get('feedback', [Admin\BookingFeedbackController::class, 'index'])->name('feedback.index')->middleware('feature:feedback');
+            Route::get('bookings', [Admin\BookingController::class, 'index'])->name('bookings.index');
+            // Kalender booking + event Google Calendar (harus sebelum bookings/{booking})
+            Route::get('bookings/calendar', [Admin\CalendarController::class, 'index'])->name('bookings.calendar');
+            Route::get('bookings/calendar/events', [Admin\CalendarController::class, 'events'])->name('bookings.calendar.events');
+            Route::get('bookings/{booking}', [Admin\BookingController::class, 'show'])->name('bookings.show');
+        });
+        // Ubah detail booking: Operasional (status, logistik) & Keuangan (diskon, DP) — field dibatasi di controller
+        Route::put('bookings/{booking}', [Admin\BookingController::class, 'update'])->name('bookings.update')
+            ->middleware('permission:bookings.manage|finance.manage');
+        Route::middleware('permission:bookings.manage')->group(function () {
+            Route::post('bookings/{booking}/items', [Admin\BookingController::class, 'storeItem'])->name('bookings.items.store');
+            Route::delete('booking-items/{item}', [Admin\BookingController::class, 'destroyItem'])->name('bookings.items.destroy');
+            Route::post('bookings/calendar/sync', [Admin\CalendarController::class, 'sync'])->name('bookings.calendar.sync');
+        });
+        Route::delete('bookings/{booking}', [Admin\BookingController::class, 'destroy'])->name('bookings.destroy')
+            ->middleware('permission:bookings.delete');
     });
-    // Ubah detail booking: Operasional (status, logistik) & Keuangan (diskon, DP) — field dibatasi di controller
-    Route::put('bookings/{booking}', [Admin\BookingController::class, 'update'])->name('bookings.update')
-        ->middleware('permission:bookings.manage|finance.manage');
-    Route::middleware('permission:bookings.manage')->group(function () {
-        Route::post('bookings/{booking}/items', [Admin\BookingController::class, 'storeItem'])->name('bookings.items.store');
-        Route::delete('booking-items/{item}', [Admin\BookingController::class, 'destroyItem'])->name('bookings.items.destroy');
-        Route::post('bookings/calendar/sync', [Admin\CalendarController::class, 'sync'])->name('bookings.calendar.sync');
-    });
-    Route::delete('bookings/{booking}', [Admin\BookingController::class, 'destroy'])->name('bookings.destroy')
-        ->middleware('permission:bookings.delete');
 
     // Keuangan: Owner & Admin Keuangan
     Route::middleware('permission:finance.manage')->group(function () {
-        Route::get('cash-receipts', [Admin\CashReceiptController::class, 'index'])->name('cash-receipts.index');
-        Route::post('bookings/{booking}/payments', [Admin\BookingController::class, 'storePayment'])->name('bookings.payments.store');
-        Route::post('payments/{payment}/verify', [Admin\BookingController::class, 'verifyPayment'])->name('payments.verify');
-        Route::delete('payments/{payment}', [Admin\BookingController::class, 'destroyPayment'])->name('payments.destroy');
+        Route::get('cash-receipts', [Admin\CashReceiptController::class, 'index'])->name('cash-receipts.index')->middleware('feature:cash_receipts');
+        Route::post('bookings/{booking}/payments', [Admin\BookingController::class, 'storePayment'])->name('bookings.payments.store')->middleware('feature:booking');
+        Route::post('payments/{payment}/verify', [Admin\BookingController::class, 'verifyPayment'])->name('payments.verify')->middleware('feature:booking');
+        Route::delete('payments/{payment}', [Admin\BookingController::class, 'destroyPayment'])->name('payments.destroy')->middleware('feature:booking');
     });
 });

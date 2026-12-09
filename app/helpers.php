@@ -87,3 +87,61 @@ if (! function_exists('rental_range_label')) {
         return $s->format('m') === $e->format('m') ? $s->format('j').'–'.$e->format('j M') : $s->format('j M').'–'.$e->format('j M');
     }
 }
+
+if (! function_exists('active_plan')) {
+    /**
+     * Paket yang sedang berlaku: dari .env (CJ_PLAN, CJ_ADDONS), atau di website demo
+     * dari pilihan pengunjung di panel "Coba paket" (cookie browser).
+     *
+     * @return array{plan: string, addons: array<int, string>, demo: bool}
+     */
+    function active_plan(): array
+    {
+        $plans = array_keys(config('plans.plans', []));
+        $plan = config('plans.plan', 'bisnis');
+        $addons = (array) config('plans.addons', []);
+        $demo = false;
+
+        if (config('plans.demo') && app()->bound('request')) {
+            $chosen = request()->cookie('cj_demo_plan');
+            if (is_string($chosen) && in_array($chosen, $plans, true)) {
+                $plan = $chosen;
+                $addons = array_values(array_intersect(
+                    explode(',', (string) request()->cookie('cj_demo_addons', '')),
+                    config('plans.addon_features', [])
+                ));
+                $demo = true;
+            }
+        }
+
+        return ['plan' => in_array($plan, $plans, true) ? $plan : 'bisnis', 'addons' => $addons, 'demo' => $demo];
+    }
+}
+
+if (! function_exists('feature')) {
+    /**
+     * Apakah fitur menyala untuk klien ini (paket + add-on, lihat active_plan()).
+     * Fitur: booking, staff, cash_receipts, feedback, audit_log, backup, wishlist, google_calendar.
+     */
+    function feature(string $name): bool
+    {
+        ['plan' => $plan, 'addons' => $addons] = active_plan();
+        $enabled = array_merge(config("plans.plans.$plan", []), $addons);
+
+        // Add-on hanya berarti kalau fitur dasarnya juga menyala (Google Calendar butuh booking).
+        if ($name === 'google_calendar' && ! in_array('booking', $enabled, true)) {
+            return false;
+        }
+
+        return in_array($name, $enabled, true);
+    }
+}
+
+if (! function_exists('wa_link')) {
+    /** Link wa.me ke nomor WhatsApp website dengan pesan yang sudah terisi. */
+    function wa_link(string $message = ''): string
+    {
+        return 'https://wa.me/'.wa_number(setting('whatsapp', '')).($message !== '' ? '?text='.rawurlencode($message) : '');
+    }
+}
+

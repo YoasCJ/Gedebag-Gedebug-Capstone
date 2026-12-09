@@ -40,14 +40,15 @@
     <div>
         <h1 class="text-[26px] font-extrabold tracking-[-.03em]">{{ $greet }}, {{ \Illuminate\Support\Str::of(auth()->user()->name)->explode(' ')->first() }}</h1>
         <p class="text-[13.5px] text-muted mt-1">{{ now()->locale('id')->translatedFormat('l, j F Y') }}
-            @if ($dash['pending_payments']) · <span class="text-ink font-semibold">{{ $dash['pending_payments'] }} pembayaran butuh verifikasi</span>@endif
+            @if (feature('booking') && $dash['pending_payments']) · <span class="text-ink font-semibold">{{ $dash['pending_payments'] }} pembayaran butuh verifikasi</span>@endif
         </p>
     </div>
-    @can('bookings.view')
+    @if (feature('booking') && auth()->user()->can('bookings.view'))
         <a href="{{ route('admin.bookings.calendar') }}" class="h-11 px-5 rounded-xl grad grad-hover text-white text-[13.5px] font-bold inline-flex items-center gap-2 self-start md:self-auto"><i data-lucide="calendar-days" class="w-4 h-4"></i> Buka kalender</a>
-    @endcan
+    @endif
 </div>
 
+@if (feature('booking'))
 {{-- Kartu angka --}}
 <div class="grid sm:grid-cols-2 xl:grid-cols-[1.25fr_1fr_1fr_1fr] gap-4 mt-6">
     <div class="relative overflow-hidden rounded-[20px] bg-ink text-white p-5">
@@ -205,8 +206,10 @@
     </div>
 </div>
 
+@endif
+
 {{-- Ringkasan katalog --}}
-<div class="grid grid-cols-3 gap-4 mt-4">
+<div class="grid grid-cols-3 gap-4 {{ feature('booking') ? 'mt-4' : 'mt-6' }}">
     @foreach ([['Produk & talent', $stats['Produk & talent'], 'speaker', 'admin.products.index'], ['Paket event', $stats['Paket'], 'package', 'admin.packages.index'], ['Customer', $stats['Customer'], 'users', 'admin.users.index']] as [$label, $value, $icon, $route])
         <div class="rounded-[20px] bg-white border border-line px-5 py-4 flex items-center gap-3">
             <span class="grid place-items-center w-10 h-10 rounded-xl bg-soft"><i data-lucide="{{ $icon }}" class="w-4 h-4"></i></span>
